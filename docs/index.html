@@ -57,7 +57,13 @@ tr:hover{background:#1c2128}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
 .gallery-item{background:#161b22;border:1px solid #30363d;border-radius:12px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#8b949e;font-size:14px;transition:all 0.3s}
 .gallery-item:hover{border-color:#58a6ff;transform:scale(1.05)}
-.gallery-item img{width:100%;height:100%;object-fit:cover}
+.gallery-item img{width:100%;height:100%;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform 0.3s}
+.gallery-item img:hover{transform:scale(1.02)}
+.lightbox{display:none;position:fixed;z-index:1000;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;cursor:zoom-out}
+.lightbox-content{position:relative;max-width:90vw;max-height:90vh;text-align:center}
+.lightbox-content img{max-width:100%;max-height:75vh;border-radius:8px;box-shadow:0 0 30px rgba(88,166,255,0.4);cursor:zoom-out}
+.lightbox-close{position:absolute;top:-50px;right:0;color:#c9d1d9;font-size:48px;font-weight:bold;cursor:pointer}
+.lightbox-close:hover{color:#58a6ff}
 footer{background:#010409;border-top:1px solid #30363d;padding:40px 0;margin-top:80px;text-align:center;color:#8b949e}
 footer a{color:#58a6ff;text-decoration:none}
 footer a:hover{text-decoration:underline}
@@ -222,24 +228,31 @@ th,td{padding:6px}
 <section class="gallery container">
 <h2 data-en="Screenshots" data-uk="Скриншоти" data-ru="Скриншоты">Screenshots</h2>
 <div class="gallery-grid">
-<div class="gallery-item" data-en="Main Radio" data-uk="Головна Радіо" data-ru="Главное Радио">
-<img src="shot_1.jpg" alt="Main Radio" onerror="this.style.display='none'">
-<span>🎵 Main Radio</span>
+<div class="gallery-item" onclick="openLightbox('shot_1.jpg')">
+<img src="shot_1.jpg" alt="Main Radio Screen" onerror="this.style.display='none'">
+<span data-en="Main Radio Screen" data-uk="Головний екран радіо" data-ru="Главный экран радио">Main Radio Screen</span>
 </div>
-<div class="gallery-item" data-en="Contacts" data-uk="Контакти" data-ru="Контакты">
-<img src="shot_2.jpg" alt="Contacts" onerror="this.style.display='none'">
-<span>📞 Contacts</span>
+<div class="gallery-item" onclick="openLightbox('shot_2.jpg')">
+<img src="shot_2.jpg" alt="Equalizer" onerror="this.style.display='none'">
+<span data-en="Equalizer" data-uk="Еквалайзер" data-ru="Эквалайзер">Equalizer</span>
 </div>
-<div class="gallery-item" data-en="Settings" data-uk="Налаштування" data-ru="Настройки">
-<img src="shot_3.jpg" alt="Settings" onerror="this.style.display='none'">
-<span>⚙️ Settings</span>
+<div class="gallery-item" onclick="openLightbox('shot_3.jpg')">
+<img src="shot_3.jpg" alt="Contacts and Calls" onerror="this.style.display='none'">
+<span data-en="Contacts and Calls" data-uk="Контакти та дзвінки" data-ru="Контакты и звонки">Contacts and Calls</span>
 </div>
-<div class="gallery-item" data-en="Now Playing" data-uk="Зараз Граємо" data-ru="Сейчас Играет">
-<img src="shot_4.jpg" alt="Now Playing" onerror="this.style.display='none'">
-<span>▶️ Now Playing</span>
+<div class="gallery-item" onclick="openLightbox('shot_4.jpg')">
+<img src="shot_4.jpg" alt="Settings and Themes" onerror="this.style.display='none'">
+<span data-en="Settings and Themes" data-uk="Налаштування та теми" data-ru="Настройки и темы">Settings and Themes</span>
 </div>
 </div>
 </section>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+<div class="lightbox-content" onclick="event.stopPropagation()">
+<img id="lightbox-img" src="" alt="">
+<span class="lightbox-close" onclick="closeLightbox()">×</span>
+</div>
+</div>
 
 <footer class="container">
 <p><a href="https://github.com/Vasinok/car-radio-pi" target="_blank">GitHub</a> | <a href="mailto:support@example.com">Contact</a> | MIT License</p>
@@ -276,7 +289,11 @@ const translations = {
     'Quick Start': 'Quick Start',
     'Audio Connection Options': 'Audio Connection Options',
     'Screenshots': 'Screenshots',
-    'Full Installation Guide': 'Full Installation Guide'
+    'Full Installation Guide': 'Full Installation Guide',
+    'Main Radio Screen': 'Main Radio Screen',
+    'Equalizer': 'Equalizer',
+    'Contacts and Calls': 'Contacts and Calls',
+    'Settings and Themes': 'Settings and Themes'
   },
   uk: {
     'Car Radio Pi': 'Car Radio Pi',
@@ -306,7 +323,11 @@ const translations = {
     'Quick Start': 'Швидкий Старт',
     'Audio Connection Options': 'Варіанти Аудіо Підключення',
     'Screenshots': 'Скриншоти',
-    'Full Installation Guide': 'Повне Керівництво Установки'
+    'Full Installation Guide': 'Повне Керівництво Установки',
+    'Main Radio Screen': 'Головний екран радіо',
+    'Equalizer': 'Еквалайзер',
+    'Contacts and Calls': 'Контакти та дзвінки',
+    'Settings and Themes': 'Налаштування та теми'
   },
   ru: {
     'Car Radio Pi': 'Car Radio Pi',
@@ -336,7 +357,11 @@ const translations = {
     'Quick Start': 'Быстрый Старт',
     'Audio Connection Options': 'Варианты Аудио Подключения',
     'Screenshots': 'Скриншоты',
-    'Full Installation Guide': 'Полное Руководство Установки'
+    'Full Installation Guide': 'Полное Руководство Установки',
+    'Main Radio Screen': 'Главный экран радио',
+    'Equalizer': 'Эквалайзер',
+    'Contacts and Calls': 'Контакты и звонки',
+    'Settings and Themes': 'Настройки и темы'
   }
 };
 
@@ -364,6 +389,20 @@ function setLanguage(lang) {
 document.addEventListener('DOMContentLoaded', () => {
   setLanguage(currentLanguage);
 });
+
+function openLightbox(src) {
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox-img');
+  img.src = src;
+  lb.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+  document.getElementById('lightbox-img').src = '';
+  document.body.style.overflow = '';
+}
 </script>
 </body>
 </html>
