@@ -127,6 +127,7 @@ def load_stations_from_disk():
 STATIONS = load_stations_from_disk()
 current_idx, mpv_proc, lock = -1, None, threading.Lock()
 paused_by_call = False
+want_playing = False  # Флаг удержания активной станции и автоперезапуска потока при обрыве связи
 
 def load_prefs():
     # Настройки из prefs.json (пустой словарь, если файла нет).
@@ -158,7 +159,7 @@ def handle_yt_call(active):
     global yt_paused, popup_proc
     env = dict(os.environ, DISPLAY=":0", WAYLAND_DISPLAY="wayland-0", XDG_RUNTIME_DIR="/run/user/1000")
     with lock:
-        mpv_is_playing = mpv_proc is not None and mpv_proc.poll() is None
+        mpv_is_playing = want_playing or (mpv_proc is not None and mpv_proc.poll() is None)
     if active and not mpv_is_playing:
         if not yt_paused:
             subprocess.run(["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "1"], env=env, stderr=subprocess.DEVNULL)
@@ -316,12 +317,13 @@ def stop_mpv():
 
 def play_station(idx):
     # Остановка текущего и запуск станции idx в mpv через UNIX-сокет.
-    global current_idx, mpv_proc
+    global current_idx, mpv_proc, want_playing
     with lock:
         stop_mpv()
         current_idx = idx
-    save_prefs({"last_idx": idx})
-        mpv_proc = subprocess.Popen(["mpv", "--no-video", "--quiet", "--ytdl=no", "--cache=yes", "--demuxer-max-bytes=4MiB", "--demuxer-readahead-secs=15", "--network-timeout=15", "--stream-lavf-o=reconnect=1,reconnect_streamed=1,reconnect_delay_max=5", "--tls-verify=no", "--user-agent=Mozilla/5.0", f"--volume={MPV_VOLUME}", "--script=/usr/lib/aarch64-linux-gnu/mpv/mpris.so", f"--input-ipc-server={MPV_SOCKET}", *( [f"--af={current_af}"] if current_af else [] ), STATIONS[idx]["url"]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        want_playing = True
+        save_prefs_update({"last_idx": idx})
+        mpv_proc = subprocess.Popen(["mpv", "--no-video", "--quiet", "--ytdl=no", "--cache=yes", "--demuxer-max-bytes=4MiB", "--demuxer-readahead-secs=15", "--network-timeout=15", "--stream-lavf-o=reconnect=1,reconnect_streamed=1,reconnect_at_eof=1,reconnect_delay_max=5", "--tls-verify=no", "--user-agent=Mozilla/5.0", f"--volume={MPV_VOLUME}", "--script=/usr/lib/aarch64-linux-gnu/mpv/mpris.so", f"--input-ipc-server={MPV_SOCKET}", *( [f"--af={current_af}"] if current_af else [] ), STATIONS[idx]["url"]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def get_br():
     res = mpv_cmd(["get_property", "audio-bitrate"])
@@ -463,6 +465,23 @@ def refresh_stations():
             subprocess.run(["python3", os.path.join(BASE_DIR, "fix_logos.py")])
     finally:
         updating = False
+
+# Фоновый сторож потока: если радио включено (want_playing=True), не идёт звонок и mpv упал — перезапускает волну через 2 сек
+def stream_watchdog():
+    while True:
+        time.sleep(2.0)
+        with lock:
+            need_restart = (
+                want_playing
+                and not paused_by_call
+                and current_idx >= 0
+                and (mpv_proc is None or mpv_proc.poll() is not None)
+            )
+            idx_to_play = current_idx
+        if need_restart:
+            play_station(idx_to_play)
+
+threading.Thread(target=stream_watchdog, daemon=True).start()
 
 def state_payload():
     # Стейт для /api/state: станции, индекс, название, битрейт, звонок, история, избранное, погода, настройки. Входящий звонок — остановка воспроизведения.

@@ -14,4 +14,3 @@ prefs.json
 # Python
 __pycache__/
 *.pyc
-sync_from_pi.sh
