@@ -1,389 +1,429 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Car Radio Pi - Touch Web Radio for Raspberry Pi</title>
+<title>Car Radio Pi — сенсорное веб-радио для Raspberry Pi</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.6}
-.container{max-width:1200px;margin:0 auto;padding:0 20px}
-header{background:#010409;border-bottom:1px solid #30363d;padding:20px 0;position:sticky;top:0;z-index:100}
-nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:28px;font-weight:700;color:#58a6ff;display:flex;align-items:center;gap:10px}
-.lang-switch{display:flex;gap:8px;align-items:center}
-.lang-btn{background:none;border:1px solid #30363d;color:#c9d1d9;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:13px;transition:all 0.3s}
-.lang-btn.active{background:#58a6ff;color:#0d1117;border-color:#58a6ff}
-.lang-btn:hover{border-color:#58a6ff;color:#58a6ff}
-.hero{padding:80px 0;text-align:center;background:linear-gradient(135deg,rgba(88,166,255,0.1) 0%,rgba(88,166,255,0.05) 100%)}
-.hero h1{font-size:48px;margin-bottom:16px;color:#58a6ff}
-.hero p{font-size:20px;color:#8b949e;margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto}
-.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.btn{padding:12px 32px;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block}
-.btn-primary{background:#58a6ff;color:#0d1117}
-.btn-primary:hover{background:#79c0ff;box-shadow:0 0 20px rgba(88,166,255,0.5)}
-.btn-secondary{background:transparent;border:2px solid #58a6ff;color:#58a6ff}
-.btn-secondary:hover{background:rgba(88,166,255,0.1)}
-.features{padding:80px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
-.feature-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:32px;transition:all 0.3s}
-.feature-card:hover{border-color:#58a6ff;transform:translateY(-4px);box-shadow:0 0 30px rgba(88,166,255,0.2)}
-.feature-icon{font-size:40px;margin-bottom:16px}
-.feature-card h3{color:#58a6ff;margin-bottom:12px;font-size:18px}
-.feature-card p{color:#8b949e;font-size:14px}
-.compatibility{padding:80px 0}
-.compatibility h2{font-size:36px;color:#58a6ff;margin-bottom:32px;text-align:center}
-.table-wrapper{overflow-x:auto;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{background:#0d1117;color:#58a6ff;padding:12px;text-align:left;border-bottom:2px solid #30363d;font-weight:600}
-td{padding:12px;border-bottom:1px solid #30363d}
-tr:hover{background:#1c2128}
-.status-ok{color:#3fb950}
-.status-planned{color:#d29922}
-.status-no{color:#f85149}
-.installation{padding:80px 0;background:#161b22;margin:60px 0;border-radius:12px}
-.installation h2{color:#58a6ff;margin-bottom:24px;font-size:36px}
-.installation p{color:#8b949e;margin-bottom:20px;font-size:16px}
-.audio-section{padding:80px 0}
-.audio-section h2{font-size:36px;color:#58a6ff;margin-bottom:40px;text-align:center}
-.audio-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px}
-.audio-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:32px}
-.audio-card h3{color:#58a6ff;margin-bottom:16px;font-size:20px}
-.audio-card ul{list-style:none;margin-bottom:20px}
-.audio-card li{color:#8b949e;margin-bottom:8px;padding-left:24px;position:relative}
-.audio-card li:before{content:"→";position:absolute;left:0;color:#58a6ff}
-.code-block{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:16px;font-family:'Courier New',monospace;font-size:12px;overflow-x:auto;margin:16px 0;color:#79c0ff}
-.gallery{padding:80px 0;text-align:center}
-.gallery h2{font-size:36px;color:#58a6ff;margin-bottom:40px}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.gallery-item{background:#161b22;border:1px solid #30363d;border-radius:12px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#8b949e;font-size:14px;transition:all 0.3s}
-.gallery-item:hover{border-color:#58a6ff;transform:scale(1.05)}
-.gallery-item img{width:100%;height:100%;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform 0.3s}
-.gallery-item img:hover{transform:scale(1.02)}
-.lightbox{display:none;position:fixed;z-index:1000;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;cursor:zoom-out}
-.lightbox-content{position:relative;max-width:90vw;max-height:90vh;text-align:center}
-.lightbox-content img{max-width:100%;max-height:75vh;border-radius:8px;box-shadow:0 0 30px rgba(88,166,255,0.4);cursor:zoom-out}
-.lightbox-close{position:absolute;top:-50px;right:0;color:#c9d1d9;font-size:48px;font-weight:bold;cursor:pointer}
-.lightbox-close:hover{color:#58a6ff}
-footer{background:#010409;border-top:1px solid #30363d;padding:40px 0;margin-top:80px;text-align:center;color:#8b949e}
-footer a{color:#58a6ff;text-decoration:none}
-footer a:hover{text-decoration:underline}
-@media (max-width:768px){
-.hero h1{font-size:32px}
-.hero p{font-size:16px}
-.cta-buttons{flex-direction:column}
-.btn{width:100%;text-align:center}
-.hero{padding:40px 0}
-.features,.audio-options,.gallery-grid{gap:16px}
-.feature-card{padding:20px}
-.compatibility{padding:40px 0}
-.installation,.audio-section,.gallery{padding:40px 0}
-table{font-size:12px}
-th,td{padding:8px}
-}
-@media (max-width:480px){
-.hero h1{font-size:24px}
-.hero p{font-size:14px}
-.hero{padding:30px 0}
-.logo{font-size:20px}
-.lang-switch{font-size:12px}
-.lang-btn{padding:6px 10px;font-size:11px}
-.feature-icon{font-size:32px}
-.feature-card h3{font-size:16px}
-.feature-card p{font-size:12px}
-.compatibility h2,.installation h2,.audio-section h2,.gallery h2{font-size:24px}
-.audio-card h3{font-size:16px}
-table{font-size:10px}
-th,td{padding:6px}
-.code-block{font-size:10px;padding:12px}
-.gallery-item{min-height:150px}
-}
+  :root{
+    --bg:#0b0f17;
+    --card:#131926;
+    --border:1px solid rgba(255,255,255,0.08);
+    --accent:#58a6ff;
+    --accent-hover:#79c0ff;
+    --text:#c9d1d9;
+    --muted:#8b949e;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+  }
+  .container{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(11,15,23,0.8);
+    backdrop-filter:blur(12px);
+    border-bottom:var(--border);
+    padding:20px 0;
+  }
+  nav.container{display:flex;justify-content:space-between;align-items:center}
+  .logo{
+    display:flex;align-items:center;gap:12px;font-weight:700;color:var(--accent);
+    font-size:20px;letter-spacing:-0.5px;
+  }
+  .logo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .lang-switch{display:flex;gap:8px}
+  .lang-btn{
+    background:transparent;border:var(--border);color:var(--muted);
+    padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px;
+    transition:all 0.2s;min-width:44px;text-align:center;
+  }
+  .lang-btn.active{
+    background:var(--accent);color:var(--bg);border-color:var(--accent);
+  }
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .hero{
+    padding:96px 0 64px;display:flex;flex-direction:column;gap:48px;align-items:center;
+    text-align:center;
+  }
+  .hero-content{max-width:560px}
+  .hero h1{
+    font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:-1px;
+    color:var(--text);margin-bottom:20px;line-height:1.15;
+  }
+  .hero h1 .accent{color:var(--accent)}
+  .hero p{
+    font-size:clamp(15px,2vw,18px);color:var(--muted);margin-bottom:32px;
+    max-width:480px;margin-left:auto;margin-right:auto;
+  }
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:14px 28px;
+    border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;
+    text-decoration:none;transition:all 0.2s;white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--accent);color:var(--bg);border:none;
+  }
+  .btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 10px 24px rgba(88,166,255,0.25)}
+  .btn-ghost{
+    background:transparent;border:var(--border);color:var(--text);
+  }
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-visual{
+    width:clamp(260px,60vw,520px);height:clamp(220px,50vh,420px);
+    position:relative;border-radius:20px;overflow:hidden;
+    border:var(--border);box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  }
+  .hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-visual::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(255,255,255,0.03) 0%,rgba(255,255,255,0.01) 100%);
+    pointer-events:none;
+  }
+  .hero-glow{
+    position:absolute;inset:-20%;background:radial-gradient(circle at 50% 0%,rgba(88,166,255,0.15),transparent 70%);
+    filter:blur(40px);z-index:-1;pointer-events:none;
+  }
+  .section{padding:80px 0}
+  .section-title{
+    font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--text);
+    margin-bottom:40px;text-align:center;letter-spacing:-0.5px;
+  }
+  .section-title .accent{color:var(--accent)}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:24px;
+  }
+  .gallery-card{
+    background:var(--card);border:var(--border);border-radius:var(--radius);
+    overflow:hidden;transition:transform 0.2s,border-color 0.2s;
+    cursor:pointer;
+  }
+  .gallery-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .gallery-wrap{
+    aspect-ratio:5/3;overflow:hidden;background:#0b0f17;
+  }
+  .gallery-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+  .gallery-caption{
+    padding:16px 20px;font-size:15px;color:var(--text);font-weight:500;
+    border-top:var(--border);
+  }
+  .audio-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px
+  }
+  .audio-card{
+    background:var(--card);border:var(--border);border-radius:var(--radius);
+    padding:28px;transition:transform 0.2s,border-color 0.2s;
+  }
+  .audio-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .audio-card h3{
+    font-size:18px;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:10px
+  }
+  .audio-card h3 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+  .audio-card ul{list-style:none;margin-bottom:20px}
+  .audio-card li{
+    font-size:14px;color:var(--muted);margin-bottom:10px;display:flex;align-items:flex-start;gap:10px
+  }
+  .audio-card li .dot{
+    width:6px;height:6px;background:var(--accent);border-radius:50%;
+    flex-shrink:0;margin-top:7px;
+  }
+  .code-block{
+    background:#0b0f17;border:var(--border);border-radius:10px;
+    padding:16px;font-family:'Courier New',monospace;font-size:13px;
+    color:#79c0ff;overflow-x:auto;line-height:1.5;white-space:pre-wrap;
+  }
+  .install-card{
+    background:var(--card);border:var(--border);border-radius:var(--radius);
+    padding:40px;max-width:700px;margin:0 auto;
+  }
+  .install-card h2{
+    font-size:24px;color:var(--text);margin-bottom:24px;text-align:center
+  }
+  .install-steps{display:flex;flex-direction:column;gap:20px}
+  .install-step{
+    display:flex;gap:16px;align-items:flex-start;
+  }
+  .step-num{
+    width:32px;height:32px;background:var(--accent);color:var(--bg);
+    border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:14px;flex-shrink:0;
+  }
+  .install-step p{color:var(--muted);font-size:15px;line-height:1.6}
+  .install-step p .cmd{
+    color:#79c0ff;font-family:'Courier New',monospace;font-size:13px;
+    background:#0b0f17;padding:2px 6px;border-radius:4px;
+  }
+  footer{
+    border-top:var(--border);padding:48px 0;margin-top:64px;text-align:center;
+    color:var(--muted);font-size:14px;
+  }
+  footer a{color:var(--accent);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .lightbox{
+    display:none;position:fixed;z-index:1000;inset:0;
+    background:rgba(0,0,0,0.92);justify-content:center;align-items:center;
+    cursor:zoom-out;padding:24px;
+  }
+  .lightbox-content{position:relative;max-width:90vw;max-height:85vh;text-align:center}
+  .lightbox-content img{max-width:100%;max-height:70vh;border-radius:12px;box-shadow:0 0 40px rgba(88,166,255,0.3);cursor:zoom-out}
+  .lightbox-close{
+    position:absolute;top:-48px;right:0;color:var(--muted);font-size:36px;
+    cursor:pointer;line-height:1;
+  }
+  .lightbox-close:hover{color:var(--accent)}
+  @media (max-width:768px){
+    .hero{padding:64px 0 40px}
+    .hero h1{font-size:34px}
+    .gallery-grid{grid-template-columns:1fr}
+    .audio-grid{grid-template-columns:1fr}
+    .install-card{padding:28px}
+    nav.container{flex-direction:column;gap:16px;align-items:flex-start}
+    .lang-switch{margin-left:0}
+    .hero-visual{width:100%;height:320px}
+  }
 </style>
 </head>
 <body>
 <header>
 <nav class="container">
-<div class="logo">🎵 <span data-en="Car Radio Pi" data-uk="Car Radio Pi" data-ru="Car Radio Pi">Car Radio Pi</span></div>
-<div class="lang-switch">
-<button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-<button class="lang-btn" data-lang="uk" onclick="setLanguage('uk')">UK</button>
-<button class="lang-btn" data-lang="ru" onclick="setLanguage('ru')">РУ</button>
-</div>
+  <div class="logo" aria-label="Car Radio Pi">
+    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    <span data-en="Car Radio Pi" data-uk="Car Radio Pi" data-ru="Car Radio Pi">Car Radio Pi</span>
+  </div>
+  <div class="lang-switch">
+    <button class="lang-btn active" data-lang="ru" onclick="setLanguage('ru')" title="Русский">РУ</button>
+    <button class="lang-btn" data-lang="uk" onclick="setLanguage('uk')" title="Українська">UK</button>
+    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">EN</button>
+  </div>
 </nav>
 </header>
 
-<section class="hero container">
-<h1 data-en="Touch Web Radio" data-uk="Сенсорна Веб-Радіо" data-ru="Сенсорная Веб-Радио">Touch Web Radio</h1>
-<p data-en="For Raspberry Pi 4 & 5 | up to 100 stations | Bluetooth & AUX | Dark UI" data-uk="Для Raspberry Pi 4 & 5 | до 100 станцій | Bluetooth & AUX | Темна Тема" data-ru="Для Raspberry Pi 4 & 5 | до 100 станций | Bluetooth & AUX | Темная Тема">For Raspberry Pi 4 & 5 | up to 100 stations | Bluetooth & AUX | Dark UI</p>
-<div class="cta-buttons">
-<a href="https://github.com/Vasinok/car-radio-pi#installation" class="btn btn-primary" data-en="Install" data-uk="Встановити" data-ru="Установить">Install</a>
-<a href="https://github.com/Vasinok/car-radio-pi" class="btn btn-secondary" data-en="GitHub" data-uk="GitHub" data-ru="GitHub">GitHub</a>
-<a href="https://github.com/Vasinok/car-radio-pi#readme" class="btn btn-secondary" data-en="Docs" data-uk="Документація" data-ru="Документация">Docs</a>
-</div>
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="container" style="display:flex;flex-direction:column;gap:48px;align-items:center;text-align:center">
+    <div class="hero-content">
+      <h1><span data-en="Touch Web Radio" data-uk="Сенсорне веб-радіо" data-ru="Сенсорное веб-радио">Сенсорное веб-радио</span> <span class="accent" data-en="for Raspberry Pi" data-uk="для Raspberry Pi" data-ru="для Raspberry Pi">для Raspberry Pi</span></h1>
+      <p data-en="5-inch 800×480 touchscreen for Raspberry Pi 4 &amp; 5, up to 100 radio stations, 10-band EQ with limiter, 7 audio visualizers, Bluetooth calls and contacts, YouTube, night mode."
+         data-uk="5-дюймовий 800×480 сенсорний екран для Raspberry Pi 4 &amp; 5, до 100 радіостанцій, 10-полосний еквалайзер з лімітером, 7 аудіовізуалізаторів, дзвінки та контакти Bluetooth, YouTube, нічний режим."
+         data-ru="5-дюймовый 800×480 сенсорный экран для Raspberry Pi 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.">
+        5-дюймовый 800×480 сенсорный экран для Raspberry Pi 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.
+      </p>
+      <div class="cta">
+        <a href="#installation" class="btn btn-primary" data-en="Quick Install" data-uk="Швидка установка" data-ru="Быстрая установка">Быстрая установка</a>
+        <a href="https://github.com/Vasinok/car-radio-pi" class="btn btn-ghost" target="_blank" data-en="GitHub" data-uk="GitHub" data-ru="GitHub">GitHub</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="shot_1.jpg" alt="Main Radio Screen" onerror="this.style.display='none'">
+    </div>
+  </div>
 </section>
 
-<section class="features container">
-<div class="feature-card">
-<div class="feature-icon">📱</div>
-<h3 data-en="5"" Display" data-uk="5"" Дисплей" data-ru="5"" Дисплей">5" Display</h3>
-<p data-en="800×480 or 1024×600 resolution" data-uk="800×480 або 1024×600 розширення" data-ru="800×480 или 1024×600 разрешение">800×480 or 1024×600</p>
-</div>
-<div class="feature-card">
-<div class="feature-icon">🎵</div>
-<h3 data-en="up to 100 stations" data-uk="до 100 станцій" data-ru="до 100 станций">up to 100 stations</h3>
-<p data-en="WebRadio streaming service" data-uk="WebRadio стрімінг" data-ru="WebRadio стриминг">WebRadio streaming</p>
-</div>
-<div class="feature-card">
-<div class="feature-icon">🎧</div>
-<h3 data-en="Bluetooth" data-uk="Bluetooth" data-ru="Bluetooth">Bluetooth</h3>
-<p data-en="A2DP/HFP, streaming & calls" data-uk="A2DP/HFP, стрімінг та виклики" data-ru="A2DP/HFP, стриминг и звонки">A2DP/HFP support</p>
-</div>
-<div class="feature-card">
-<div class="feature-icon">📞</div>
-<h3 data-en="Contacts" data-uk="Контакти" data-ru="Контакты">Contacts</h3>
-<p data-en="PBAP contacts & call log" data-uk="PBAP контакти та логи" data-ru="PBAP контакты и логи">PBAP sync</p>
-</div>
-<div class="feature-card">
-<div class="feature-icon">🌙</div>
-<h3 data-en="Dark UI" data-uk="Темна Тема" data-ru="Темная Тема">Dark UI</h3>
-<p data-en="GitHub-style design" data-uk="GitHub стиль" data-ru="GitHub стиль">GitHub style</p>
-</div>
-<div class="feature-card">
-<div class="feature-icon">⚙️</div>
-<h3 data-en="Extensible" data-uk="Розширюється" data-ru="Расширяемый">Extensible</h3>
-<p data-en="Python + Vanilla JS" data-uk="Python + Vanilla JS" data-ru="Python + Vanilla JS">Python + Vanilla JS</p>
-</div>
+<section class="section gallery">
+  <h2 class="section-title" data-en="Screenshots" data-uk="Скриншоти" data-ru="Скриншоты">Скриншоты</h2>
+  <div class="gallery-grid">
+    <div class="gallery-card" onclick="openLightbox('shot_1.jpg')">
+      <div class="gallery-wrap"><img src="shot_1.jpg" alt="Main Radio Screen" onerror="this.style.display='none'"></div>
+      <div class="gallery-caption" data-en="Main Radio Screen" data-uk="Головний екран радіо" data-ru="Главный экран радио">Главный экран радио</div>
+    </div>
+    <div class="gallery-card" onclick="openLightbox('shot_2.jpg')">
+      <div class="gallery-wrap"><img src="shot_2.jpg" alt="Equalizer" onerror="this.style.display='none'"></div>
+      <div class="gallery-caption" data-en="Equalizer" data-uk="Еквалайзер" data-ru="Эквалайзер">Эквалайзер</div>
+    </div>
+    <div class="gallery-card" onclick="openLightbox('shot_3.jpg')">
+      <div class="gallery-wrap"><img src="shot_3.jpg" alt="Contacts and Calls" onerror="this.style.display='none'"></div>
+      <div class="gallery-caption" data-en="Contacts and Calls" data-uk="Контакти та дзвінки" data-ru="Контакты и звонки">Контакты и звонки</div>
+    </div>
+    <div class="gallery-card" onclick="openLightbox('shot_4.jpg')">
+      <div class="gallery-wrap"><img src="shot_4.jpg" alt="Settings and Themes" onerror="this.style.display='none'"></div>
+      <div class="gallery-caption" data-en="Settings and Themes" data-uk="Налаштування та теми" data-ru="Настройки и темы">Настройки и темы</div>
+    </div>
+  </div>
 </section>
 
-<section class="compatibility container">
-<h2 data-en="Compatibility Matrix" data-uk="Таблиця Сумісності" data-ru="Таблица Совместимости">Compatibility Matrix</h2>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr>
-<th data-en="Device" data-uk="Пристрій" data-ru="Устройство">Device</th>
-<th data-en="RAM" data-uk="ОЗУ" data-ru="ОЗУ">RAM</th>
-<th data-en="Display" data-uk="Дисплей" data-ru="Дисплей">Display</th>
-<th data-en="Connector" data-uk="Роз'єм" data-ru="Разъем">Connector</th>
-<th data-en="Status" data-uk="Статус" data-ru="Статус">Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td rowspan="2">Raspberry Pi 4B</td>
-<td>1GB / 2GB / 4GB / 8GB</td>
-<td>5" LCD 1024×600</td>
-<td>HDMI-A</td>
-<td class="status-ok">✓ Tested</td>
-</tr>
-<tr>
-<td colspan="3">5" LCD 800×480 (GPIO touch)</td>
-<td class="status-ok">✓ Tested</td>
-</tr>
-<tr>
-<td rowspan="2">Raspberry Pi 5</td>
-<td>1GB / 2GB / 4GB / 8GB</td>
-<td>5" LCD 1024×600</td>
-<td>HDMI-C</td>
-<td class="status-ok">✓ Tested</td>
-</tr>
-<tr>
-<td colspan="3">5" LCD 800×480 (GPIO touch)</td>
-<td class="status-planned">🔄 Planned</td>
-</tr>
-</tbody>
-</table>
-</div>
+<section class="section audio">
+  <h2 class="section-title" data-en="Audio Connection" data-uk="Аудіо підключення" data-ru="Аудио подключение">Аудио подключение</h2>
+  <div class="audio-grid">
+    <div class="audio-card">
+      <h3 data-en="Bluetooth (A2DP + HFP)" data-uk="Bluetooth (A2DP + HFP)" data-ru="Bluetooth (A2DP + HFP)">Bluetooth (A2DP + HFP)</h3>
+      <ul>
+        <li><span class="dot"></span><span data-en="Wireless audio streaming" data-uk="Бездротове аудіо-стрімінг" data-ru="Беспроводное аудио-стриминг">Беспроводное аудио-стриминг</span></li>
+        <li><span class="dot"></span><span data-en="Hands-free calls" data-uk="Зв'язок «вільні руки»" data-ru="Звонки «свободные руки»">Звонки «свободные руки»</span></li>
+        <li><span class="dot"></span><span data-en="PBAP phonebook sync" data-uk="Синхронізація телефонної книги PBAP" data-ru="Синхронизация телефонной книги PBAP">Синхронизация телефонной книги PBAP</span></li>
+      </ul>
+      <div class="code-block">bluetoothctl
+power on
+agent on
+default-agent
+scan on
+pair &lt;MAC&gt;
+connect &lt;MAC&gt;
+trust &lt;MAC&gt;
+wpctl set-default @BLUETOOTH_AUDIO_SINK@</div>
+    </div>
+    <div class="audio-card">
+      <h3 data-en="AUX 3.5 mm / USB DAC" data-uk="AUX 3.5 мм / USB DAC" data-ru="AUX 3.5 мм / USB ЦАП">AUX 3.5 мм / USB ЦАП</h3>
+      <ul>
+        <li><span class="dot"></span><span data-en="Wired connection" data-uk="Провідне підключення" data-ru="Проводное подключение">Проводное подключение</span></li>
+        <li><span class="dot"></span><span data-en="High audio quality" data-uk="Висока якість звуку" data-ru="Высокое качество звука">Высокое качество звука</span></li>
+        <li><span class="dot"></span><span data-en="Zero latency" data-uk="Нульова затримка" data-ru="Нулевая задержка">Нулевая задержка</span></li>
+      </ul>
+      <div class="code-block">wpctl status
+wpctl set-default @DEFAULT_AUDIO_SINK@
+wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.80</div>
+    </div>
+  </div>
 </section>
 
-<section class="installation container">
-<h2 data-en="Quick Start" data-uk="Швидкий Старт" data-ru="Быстрый Старт">Quick Start</h2>
-<p data-en="1. Download Car Radio Pi on your Raspberry Pi | 2. Connect 5"" display (HDMI + touch) | 3. Run setup and enjoy!" data-uk="1. Завантажте Car Radio Pi | 2. Підключіть 5"" дисплей | 3. Запустіть установку!" data-ru="1. Загрузите Car Radio Pi | 2. Подключите 5"" дисплей | 3. Запустите установку!">1. Download Car Radio Pi | 2. Connect 5" display | 3. Run setup!</p>
-<a href="https://github.com/Vasinok/car-radio-pi/blob/main/README.md" class="btn btn-primary" data-en="Full Installation Guide" data-uk="Повне Керівництво Установки" data-ru="Полное Руководство Установки">Full Installation Guide</a>
+<section class="section" id="installation" style="background:#0f1521">
+  <div class="install-card">
+    <h2 data-en="Installation" data-uk="Інсталяція" data-ru="Установка">Установка</h2>
+    <div class="install-steps">
+      <div class="install-step">
+        <div class="step-num">1</div>
+        <p data-en="Update packages and install dependencies:" data-uk="Оновіть пакети та встановіть залежності:" data-ru="Обновите пакеты и установите зависимости:">Обновите пакеты и установите зависимости:</p>
+      </div>
+      <div class="install-step">
+        <div class="step-num">2</div>
+        <p><span class="cmd">sudo apt update &amp;&amp; sudo apt install -y python3 python3-pip bluealsa pulseaudio alsa-utils</span></p>
+      </div>
+      <div class="install-step">
+        <div class="step-num">3</div>
+        <p data-en="Clone the repository:" data-uk="Склонуйте репозиторій:" data-ru="Склонируйте репозиторий:">Склонируйте репозиторий:</p>
+      </div>
+      <div class="install-step">
+        <div class="step-num">4</div>
+        <p><span class="cmd">git clone https://github.com/Vasinok/car-radio-pi ~/car-radio</span></p>
+      </div>
+      <div class="install-step">
+        <div class="step-num">5</div>
+        <p data-en="Run the server:" data-uk="Запустіть сервер:" data-ru="Запустите сервер:">Запустите сервер:</p>
+      </div>
+      <div class="install-step">
+        <div class="step-num">6</div>
+        <p><span class="cmd">python3 ~/car-radio/server.py</span></p>
+      </div>
+    </div>
+  </div>
 </section>
-
-<section class="audio-section container">
-<h2 data-en="Audio Connection Options" data-uk="Варіанти Аудіо Підключення" data-ru="Варианты Аудио Подключения">Audio Connection Options</h2>
-<div class="audio-options">
-<div class="audio-card">
-<h3>🎧 Bluetooth</h3>
-<ul>
-<li data-en="Wireless streaming" data-uk="Бездротовий стрімінг" data-ru="Беспроводной стриминг">Wireless streaming</li>
-<li data-en="Hands-free calls" data-uk="Вільні руки" data-ru="Громкая связь">Hands-free calls</li>
-<li data-en="10m range" data-uk="10м діапазон" data-ru="10м диапазон">10m range</li>
-</ul>
-<div class="code-block">bluetoothctl<br>power on</div>
-</div>
-<div class="audio-card">
-<h3>🔌 AUX / DAC</h3>
-<ul>
-<li data-en="Wired connection" data-uk="Дротяне підключення" data-ru="Проводное подключение">Wired connection</li>
-<li data-en="High audio quality" data-uk="Висока якість" data-ru="Высокое качество">High quality</li>
-<li data-en="Zero latency" data-uk="Нульова затримка" data-ru="Нулевая задержка">Zero latency</li>
-</ul>
-<div class="code-block">alsamixer<br>aplay -l</div>
-</div>
-</div>
-</section>
-
-<section class="gallery container">
-<h2 data-en="Screenshots" data-uk="Скриншоти" data-ru="Скриншоты">Screenshots</h2>
-<div class="gallery-grid">
-<div class="gallery-item" onclick="openLightbox('shot_1.jpg')">
-<img src="shot_1.jpg" alt="Main Radio Screen" onerror="this.style.display='none'">
-<span data-en="Main Radio Screen" data-uk="Головний екран радіо" data-ru="Главный экран радио">Main Radio Screen</span>
-</div>
-<div class="gallery-item" onclick="openLightbox('shot_2.jpg')">
-<img src="shot_2.jpg" alt="Equalizer" onerror="this.style.display='none'">
-<span data-en="Equalizer" data-uk="Еквалайзер" data-ru="Эквалайзер">Equalizer</span>
-</div>
-<div class="gallery-item" onclick="openLightbox('shot_3.jpg')">
-<img src="shot_3.jpg" alt="Contacts and Calls" onerror="this.style.display='none'">
-<span data-en="Contacts and Calls" data-uk="Контакти та дзвінки" data-ru="Контакты и звонки">Contacts and Calls</span>
-</div>
-<div class="gallery-item" onclick="openLightbox('shot_4.jpg')">
-<img src="shot_4.jpg" alt="Settings and Themes" onerror="this.style.display='none'">
-<span data-en="Settings and Themes" data-uk="Налаштування та теми" data-ru="Настройки и темы">Settings and Themes</span>
-</div>
-</div>
-</section>
-
-<div id="lightbox" class="lightbox" onclick="closeLightbox()">
-<div class="lightbox-content" onclick="event.stopPropagation()">
-<img id="lightbox-img" src="" alt="">
-<span class="lightbox-close" onclick="closeLightbox()">×</span>
-</div>
-</div>
 
 <footer class="container">
-<p><a href="https://github.com/Vasinok/car-radio-pi" target="_blank">GitHub</a> | <a href="mailto:support@example.com">Contact</a> | MIT License</p>
-<p style="margin-top:10px;font-size:12px;">❤️ for Car Enthusiasts & Raspberry Pi</p>
+  <p>© 2026 Car Radio Pi. <a href="https://github.com/Vasinok/car-radio-pi" target="_blank">GitHub</a> · MIT License</p>
 </footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="">
+    <span class="lightbox-close" onclick="closeLightbox()">×</span>
+  </div>
+</div>
 
 <script>
 const translations = {
-  en: {
+  ru: {
     'Car Radio Pi': 'Car Radio Pi',
-    'Touch Web Radio': 'Touch Web Radio',
-    'For Raspberry Pi 4 & 5 | up to 100 stations | Bluetooth & AUX | Dark UI': 'For Raspberry Pi 4 & 5 | up to 100 stations | Bluetooth & AUX | Dark UI',
-    'Install': 'Install',
+    'Touch Web Radio': 'Сенсорное веб-радио',
+    'для Raspberry Pi': 'для Raspberry Pi',
+    'Быстрая установка': 'Быстрая установка',
     'GitHub': 'GitHub',
-    'Docs': 'Docs',
-    '5" Touch Display': '5" Touch Display',
-    '800×480 or 1024×600 resolution': '800×480 or 1024×600 resolution',
-    'up to 100 stations': 'up to 100 stations',
-    'WebRadio with streaming': 'WebRadio streaming service',
-    'Bluetooth A2DP/HFP': 'Bluetooth A2DP/HFP',
-    'Streaming & calls': 'Streaming & calls',
-    'Contacts & Call Log': 'Contacts & Call Log',
-    'PBAP support': 'PBAP support',
-    'Dark Modern UI': 'Dark Modern UI',
-    'GitHub-style design': 'GitHub-style design',
-    'Python + Vanilla JS': 'Python + Vanilla JS',
-    'Extensible': 'Extensible',
-    'Compatibility Matrix': 'Compatibility Matrix',
-    'Device': 'Device',
-    'RAM': 'RAM',
-    'Display': 'Display',
-    'Connector': 'Connector',
-    'Status': 'Status',
-    'Quick Start': 'Quick Start',
-    'Audio Connection Options': 'Audio Connection Options',
-    'Screenshots': 'Screenshots',
-    'Full Installation Guide': 'Full Installation Guide',
-    'Main Radio Screen': 'Main Radio Screen',
-    'Equalizer': 'Equalizer',
-    'Contacts and Calls': 'Contacts and Calls',
-    'Settings and Themes': 'Settings and Themes'
+    '5-дюймовый 800×480 сенсорный экран для Raspberry Pi 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.': '5-дюймовый 800×480 сенсорный экран для Raspberry Pi 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.',
+    'Скриншоты': 'Скриншоты',
+    'Главный экран радио': 'Главный экран радио',
+    'Эквалайзер': 'Эквалайзер',
+    'Контакты и звонки': 'Контакты и звонки',
+    'Настройки и темы': 'Настройки и темы',
+    'Аудио подключение': 'Аудио подключение',
+    'Bluetooth (A2DP + HFP)': 'Bluetooth (A2DP + HFP)',
+    'Беспроводное аудио-стриминг': 'Беспроводное аудио-стриминг',
+    'Звонки «свободные руки»': 'Звонки «свободные руки»',
+    'Синхронизация телефонной книги PBAP': 'Синхронизация телефонной книги PBAP',
+    'AUX 3.5 мм / USB ЦАП': 'AUX 3.5 мм / USB ЦАП',
+    'Проводное подключение': 'Проводное подключение',
+    'Высокое качество звука': 'Высокое качество звука',
+    'Нулевая задержка': 'Нулевая задержка',
+    'Установка': 'Установка',
+    'Обновите пакеты и установите зависимости:': 'Обновите пакеты и установите зависимости:',
+    'Склонируйте репозиторий:': 'Склонируйте репозиторий:',
+    'Запустите сервер:': 'Запустите сервер:',
   },
   uk: {
     'Car Radio Pi': 'Car Radio Pi',
-    'Touch Web Radio': 'Сенсорна Веб-Радіо',
-    'For Raspberry Pi 4 & 5 | up to 100 stations | Bluetooth & AUX | Dark UI': 'Для Raspberry Pi 4 & 5 | до 100 станцій | Bluetooth & AUX | Темна Тема',
-    'Install': 'Встановити',
+    'Touch Web Radio': 'Сенсорне веб-радіо',
+    'для Raspberry Pi': 'для Raspberry Pi',
+    'Быстрая установка': 'Швидка установка',
     'GitHub': 'GitHub',
-    'Docs': 'Документація',
-    '5" Touch Display': '5" Сенсорний Дисплей',
-    '800×480 or 1024×600 resolution': '800×480 або 1024×600, адаптивний дизайн для приладної панелі',
-    'up to 100 stations': 'до 100 станцій',
-    'WebRadio with streaming': 'WebRadio зі стрімінгом',
-    'Bluetooth A2DP/HFP': 'Bluetooth A2DP/HFP',
-    'Streaming & calls': 'Стрімінг та виклики',
-    'Contacts & Call Log': 'Контакти та Журнал Дзвінків',
-    'PBAP support': 'PBAP підтримка',
-    'Dark Modern UI': 'Темна Сучасна Тема',
-    'GitHub-style design': 'Дизайн у стилі GitHub',
-    'Python + Vanilla JS': 'Python + Vanilla JS',
-    'Extensible': 'Розширюється',
-    'Compatibility Matrix': 'Таблиця Сумісності',
-    'Device': 'Пристрій',
-    'RAM': 'ОЗУ',
-    'Display': 'Дисплей',
-    'Connector': 'Роз\'єм',
-    'Status': 'Статус',
-    'Quick Start': 'Швидкий Старт',
-    'Audio Connection Options': 'Варіанти Аудіо Підключення',
-    'Screenshots': 'Скриншоти',
-    'Full Installation Guide': 'Повне Керівництво Установки',
-    'Main Radio Screen': 'Головний екран радіо',
-    'Equalizer': 'Еквалайзер',
-    'Contacts and Calls': 'Контакти та дзвінки',
-    'Settings and Themes': 'Налаштування та теми'
+    '5-дюймовый 800×480 сенсорный экран для Raspberry Pi 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.': '5-дюймовий 800×480 сенсорний екран для Raspberry Pi 4 &amp; 5, до 100 радіостанцій, 10-полосний еквалайзер з лімітером, 7 аудіовізуалізаторів, дзвінки та контакти Bluetooth, YouTube, нічний режим.',
+    'Скриншоты': 'Скриншоти',
+    'Главный экран радио': 'Головний екран радіо',
+    'Эквалайзер': 'Еквалайзер',
+    'Контакты и звонки': 'Контакти та дзвінки',
+    'Настройки и темы': 'Налаштування та теми',
+    'Аудио подключение': 'Аудіо підключення',
+    'Bluetooth (A2DP + HFP)': 'Bluetooth (A2DP + HFP)',
+    'Беспроводное аудио-стриминг': 'Бездротове аудіо-стрімінг',
+    'Звонки «свободные руки»': 'Зв’язок «вільні руки»',
+    'Синхронизация телефонной книги PBAP': 'Синхронізація телефонної книги PBAP',
+    'AUX 3.5 мм / USB ЦАП': 'AUX 3.5 мм / USB DAC',
+    'Проводное подключение': 'Провідне підключення',
+    'Высокое качество звука': 'Висока якість звуку',
+    'Нулевая задержка': 'Нульова затримка',
+    'Установка': 'Інсталяція',
+    'Обновите пакеты и установите зависимости:': 'Оновіть пакети та встановіть залежності:',
+    'Склонируйте репозиторий:': 'Склонуйте репозиторій:',
+    'Запустите сервер:': 'Запустіть сервер:',
   },
-  ru: {
+  en: {
     'Car Radio Pi': 'Car Radio Pi',
-    'Touch Web Radio': 'Сенсорная Веб-Радио',
-    'For Raspberry Pi 4 & 5 | up to 100 stations | Bluetooth & AUX | Dark UI': 'Для Raspberry Pi 4 & 5 | до 100 станций | Bluetooth & AUX | Темная Тема',
-    'Install': 'Установить',
+    'Touch Web Radio': 'Touch Web Radio',
+    'для Raspberry Pi': 'for Raspberry Pi',
+    'Быстрая установка': 'Quick Install',
     'GitHub': 'GitHub',
-    'Docs': 'Документация',
-    '5" Touch Display': '5" Сенсорный Дисплей',
-    '800×480 or 1024×600 resolution': '800×480 или 1024×600, адаптивный дизайн для панели приборов',
-    'up to 100 stations': 'до 100 станций',
-    'WebRadio with streaming': 'WebRadio со стримингом',
-    'Bluetooth A2DP/HFP': 'Bluetooth A2DP/HFP',
-    'Streaming & calls': 'Стриминг и звонки',
-    'Contacts & Call Log': 'Контакты и Журнал Звонков',
-    'PBAP support': 'Поддержка PBAP',
-    'Dark Modern UI': 'Темный Современный UI',
-    'GitHub-style design': 'Дизайн в стиле GitHub',
-    'Python + Vanilla JS': 'Python + Vanilla JS',
-    'Extensible': 'Расширяемый',
-    'Compatibility Matrix': 'Таблица Совместимости',
-    'Device': 'Устройство',
-    'RAM': 'ОЗУ',
-    'Display': 'Дисплей',
-    'Connector': 'Разъем',
-    'Status': 'Статус',
-    'Quick Start': 'Быстрый Старт',
-    'Audio Connection Options': 'Варианты Аудио Подключения',
-    'Screenshots': 'Скриншоты',
-    'Full Installation Guide': 'Полное Руководство Установки',
-    'Main Radio Screen': 'Главный экран радио',
-    'Equalizer': 'Эквалайзер',
-    'Contacts and Calls': 'Контакты и звонки',
-    'Settings and Themes': 'Настройки и темы'
+    '5-дюймовый 800×480 сенсорный экран для Raspberry Pi 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.': '5-inch 800×480 touchscreen for Raspberry Pi 4 &amp; 5, up to 100 radio stations, 10-band EQ with limiter, 7 audio visualizers, Bluetooth calls and contacts, YouTube, night mode.',
+    'Скриншоты': 'Screenshots',
+    'Главный экран радио': 'Main Radio Screen',
+    'Эквалайзер': 'Equalizer',
+    'Контакты и звонки': 'Contacts and Calls',
+    'Настройки и темы': 'Settings and Themes',
+    'Аудио подключение': 'Audio Connection',
+    'Bluetooth (A2DP + HFP)': 'Bluetooth (A2DP + HFP)',
+    'Беспроводное аудио-стриминг': 'Wireless audio streaming',
+    'Звонки «свободные руки»': 'Hands-free calls',
+    'Синхронизация телефонной книги PBAP': 'PBAP phonebook sync',
+    'AUX 3.5 мм / USB ЦАП': 'AUX 3.5 mm / USB DAC',
+    'Проводное подключение': 'Wired connection',
+    'Высокое качество звука': 'High audio quality',
+    'Нулевая задержка': 'Zero latency',
+    'Установка': 'Installation',
+    'Обновите пакеты и установите зависимости:': 'Update packages and install dependencies:',
+    'Склонируйте репозиторий:': 'Clone the repository:',
+    'Запустите сервер:': 'Run the server:',
   }
 };
 
-let currentLanguage = localStorage.getItem('language') || 'en';
+let currentLanguage = localStorage.getItem('language') || 'ru';
 
 function setLanguage(lang) {
   currentLanguage = lang;
   localStorage.setItem('language', lang);
-  
+
   document.querySelectorAll('[data-en]').forEach(el => {
     const text = el.getAttribute(`data-${lang}`);
-    if (text && el.tagName !== 'A' && el.tagName !== 'IMG') {
-      el.textContent = text;
-    } else if (text && el.tagName === 'A') {
-      el.textContent = text;
+    if (text) {
+      el.innerHTML = text;
     }
   });
-  
+
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.remove('active');
   });
   document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+
+  document.documentElement.lang = lang;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
