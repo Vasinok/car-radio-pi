@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script src="/icons/lucide.min.js"></script><style>
+*{box-sizing:border-box;user-select:none}
+body{margin:0;background:#090c12;color:#fff;font-family:sans-serif;height:480px;width:800px;overflow:hidden;display:flex;flex-direction:column}
+body.light{background:#e2e8f0;color:#0f172a}
+.music-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(37,99,235,0.16) 0%,rgba(11,13,18,0.96) 72%)}
+body.light .music-bg{background:radial-gradient(circle at 50% 42%,rgba(59,130,246,0.14) 0%,rgba(226,232,240,0.98) 75%)}
+.music-bg svg{position:absolute;bottom:48px;left:0;width:200%;height:230px;opacity:0.24;transition:opacity 0.4s}
+.music-bg.paused svg{opacity:0.08;animation-play-state:paused !important}
+.w1{animation:waveMove 14s linear infinite}.w2{animation:waveMove 21s linear infinite reverse;opacity:0.65}
+@keyframes waveMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.eq-bg{position:absolute;bottom:52px;left:0;right:0;height:350px;display:none;align-items:flex-end;justify-content:space-around;padding:0 24px;opacity:0.22}
+.music-bg.mode-bars .eq-bg{display:flex}.music-bg.mode-bars svg,.music-bg.mode-glow svg,.music-bg.mode-none svg,.music-bg.mode-mesh svg,.music-bg.mode-plasma svg,.music-bg.mode-rainbow svg{display:none}
+.music-bg.mode-none{background:#090c12 !important}
+.eq-bar{width:18px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#38bdf8,var(--acc,#2563eb));animation:eqB 1.6s ease-in-out infinite alternate}
+.music-bg.paused .eq-bar{animation-play-state:paused;height:18px !important;opacity:0.35}
+@keyframes eqB{0%{height:22px}100%{height:145px}}
+.top,.content,.bottom{position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;height:70px;background:#090c12;padding:7px 32px;gap:0}
+.apps-grp{display:flex;align-items:center;gap:22px;flex-shrink:0}
+.tab,.t-set{flex:0 0 58px;width:58px;height:56px;border:1px solid rgba(255,255,255,0.14);border-radius:15px;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.t-rad{background:linear-gradient(135deg,#0284c7 0%,#4f46e5 100%);box-shadow:0 0 14px rgba(56,189,248,0.45)}
+.t-yt{background:linear-gradient(135deg,#f43f5e 0%,#ea580c 100%);box-shadow:0 0 14px rgba(244,63,94,0.45)}
+.t-ph{background:linear-gradient(135deg,#10b981 0%,#0891b2 100%);box-shadow:0 0 14px rgba(16,185,129,0.45)}
+.t-set{background:linear-gradient(135deg,#334155 0%,#1e293b 100%)}
+.tab.active,.t-set.active{outline:2px solid #fff;outline-offset:-2px}
+.clock-box{flex:1;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0}
+.time-grp{display:flex;align-items:center;gap:12px}
+.clk-time{font-size:48px;font-weight:900;color:#fff;line-height:1;letter-spacing:0.5px}
+.clk-dt-big{font-size:22px;font-weight:900;color:#e2e8f0;line-height:1.1;text-align:center;white-space:nowrap}
+.clk-dt-big b{display:block;font-size:21px;color:#38bdf8}
+.w-box{display:flex;align-items:center;gap:8px}
+.w-temp{font-size:48px;font-weight:900;color:#fff;line-height:1}
+.content{flex:1;padding:8px 10px;position:relative;overflow:hidden}
+/* .grid — сетка плиток станций. repeat(4,1fr) = 4 колонки (для 3 — repeat(3,1fr)), gap:9px — промежуток между плитками. */
+.grid{touch-action:none;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;height:100%}
+.grid.first-pg{border-left:3px solid rgba(56,189,248,0.45);padding-left:6px;border-radius:14px 0 0 14px}
+.end-hint{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:68px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:none;align-items:center;justify-content:center;color:#38bdf8;pointer-events:none}
+.grid.last-pg+.end-hint{display:flex}
+.card{background:rgba(255,255,255,0.015);border:1px solid rgba(255,255,255,0.04);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5px}
+.card.playing{border:2px solid var(--acc,#3b82f6);background:rgba(59,130,246,0.14);box-shadow:0 0 16px rgba(59,130,246,0.35)}
+body.light .card{background:rgba(255,255,255,0.65);border-color:rgba(15,23,42,0.08)}
+.logo,.badge{width:114px;height:114px;border-radius:20px;margin-bottom:16px;object-fit:contain}
+.logo{background:#fff}.badge{background:linear-gradient(135deg,#2563eb,#1d4ed8);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800}
+.st-box{width:172px;overflow:hidden;display:flex;justify-content:center}.st-box.long{justify-content:flex-start}
+.st-name{font-size:18px;font-weight:800;white-space:nowrap;display:inline-block}
+.st-name.run,.now-sub.run{animation:marq 10s ease-in-out infinite}
+@keyframes marq{0%,15%{transform:translateX(0)}55%,70%{transform:translateX(var(--dx,0px))}88%,100%{transform:translateX(0)}}
+.phone-wrap,.set-wrap{display:none;height:100%;gap:10px}.phone-wrap{flex-direction:column}
+.p-subtabs{display:flex;gap:8px;height:44px}
+.p-tab{flex:1;border:1px solid rgba(255,255,255,0.05);border-radius:12px;background:rgba(255,255,255,0.02);color:#94a3b8;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.p-tab.active{background:var(--acc,#1d4ed8);color:#fff}
+.p-body{flex:1;overflow:hidden;display:flex;gap:10px}
+.scroll-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding-right:4px}
+.c-row{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.018);border:1px solid rgba(255,255,255,0.05);border-radius:16px;padding:10px 14px;min-height:78px}
+body.light .c-row,body.light .fav-card,body.light .set-cat,body.light .set-opt{background:#fff;color:#0f172a;border-color:#cbd5e1}
+.av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;flex-shrink:0}
+.c-info{flex:1;overflow:hidden}.c-nm{font-size:22px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c-ph{font-size:16px;font-weight:600;color:#94a3b8;margin-top:2px}
+.fav-star{border:0;background:none;color:#64748b;padding:4px 8px}.fav-star.on{color:#facc15}
+.fav-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;overflow-y:auto;align-content:start}
+.fav-card{background:rgba(255,255,255,0.018);border:1px solid rgba(255,255,255,0.05);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.fav-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff}
+.dial-pad{flex:1.1;display:flex;flex-direction:column;gap:6px}.dial-disp{display:flex;align-items:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:4px 12px;height:54px}
+.dial-inp{flex:1;font-size:30px;font-weight:900;letter-spacing:1.5px;overflow:hidden;white-space:nowrap}.dial-del{background:#334155;border:0;border-radius:8px;padding:6px 12px;color:#fff}
+.keys{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.k-btn{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;color:#fff;font-size:34px;font-weight:900}
+.k-call{background:#16a34a;border:0;border-radius:14px;color:#fff;font-size:24px;font-weight:800;height:54px;display:flex;align-items:center;justify-content:center;gap:8px}
+.abc-bar{width:92px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;overflow-y:auto}.abc-btn{border:0;border-radius:8px;background:rgba(255,255,255,0.04);color:#cbd5e1;font-size:15px;font-weight:800;padding:6px 0}.abc-btn.active{background:var(--acc,#2563eb);color:#fff}
+.set-nav{width:215px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.set-cat{height:68px;background:rgba(255,255,255,0.018);border:1px solid rgba(255,255,255,0.05);border-radius:14px;color:#94a3b8;font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;padding:0 14px}
+.set-cat.active{background:var(--acc,#2563eb);color:#fff}
+.set-pane{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start;overflow-y:auto}
+.set-opt{background:rgba(255,255,255,0.018);border:1px solid rgba(255,255,255,0.05);border-radius:16px;color:#fff;font-size:23px;font-weight:800;padding:16px;min-height:105px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
+.set-opt.on{border:2px solid var(--acc,#3b82f6);box-shadow:0 0 14px rgba(59,130,246,0.35)}
+.col-dots{display:flex;gap:12px;margin-top:4px}.cdot{width:34px;height:34px;border-radius:50%;border:2px solid #fff}
+.eq-box{grid-column:1/-1;display:flex;gap:10px;height:100%;align-items:stretch}
+.eq-pre{width:118px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.eq-pbtn{flex:1;border:1px solid rgba(255,255,255,0.08);border-radius:12px;background:rgba(255,255,255,0.02);color:#cbd5e1;font-size:18px;font-weight:800}
+.eq-pbtn.on{background:var(--acc,#2563eb);color:#fff}
+.eq-sliders{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;background:rgba(255,255,255,0.018);border:1px solid rgba(255,255,255,0.05);border-radius:16px;padding:10px 6px}
+.eq-col{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%}
+.eq-val{font-size:13px;font-weight:800;color:#38bdf8}.eq-frq{font-size:13px;font-weight:800;color:#94a3b8}
+.eq-rng{writing-mode:vertical-lr;direction:rtl;width:32px;height:215px;accent-color:var(--acc,#3b82f6)}
+.bottom{height:52px;background:#090c12;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:center;align-items:center;padding:0 18px;gap:14px}.bottom.wide{justify-content:flex-start}
+body.light .bottom{background:#f1f5f9;border-top:1px solid #cbd5e1}
+.now-title{font-size:23px;font-weight:900;white-space:nowrap;flex-shrink:0;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+.now-sep{width:2px;height:20px;background:rgba(255,255,255,0.2);flex-shrink:0}.now-track{overflow:hidden;position:relative;height:30px;display:flex;align-items:center}.bottom.wide .now-track{flex:1}
+.now-sub{font-size:22px;font-weight:700;color:#38bdf8;white-space:nowrap;display:inline-block}
+#call-modal{display:none;position:fixed;inset:0;background:radial-gradient(circle at top,#171c26 0%,#0b0d12 100%);z-index:9999;flex-direction:column;justify-content:space-between;align-items:center;padding:34px 20px 42px;text-align:center}
+.call-top{display:flex;flex-direction:column;align-items:center;gap:10px}.call-av{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fff}
+.call-name{font-size:34px;font-weight:800;max-width:720px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.call-st{font-size:19px;color:#94a3b8;font-weight:600}
+.call-btns{display:flex;justify-content:center;align-items:center;gap:90px;width:100%}.c-btn{width:84px;height:84px;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.c-ans{background:#16a34a}.c-end{background:#dc2626}/* #night — затемнение экрана ночью (rgba). 0.0 — прозрачно, 1.0 — полностью чёрный. Темнее — 0.65, светлее — 0.30. По умолчанию скрыт (display:none). */
+#night{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.52);pointer-events:none;z-index:8888}
+</style></head><body><div id="night"></div>
+<div class="music-bg paused" id="m-bg"><svg viewBox="0 0 1600 220" preserveAspectRatio="none"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#6366f1"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><path class="w1" fill="none" stroke="url(#wg)" stroke-width="3" d="M0,120 Q100,40 200,120 T400,120 T600,120 T800,120 T1000,120 T1200,120 T1400,120 T1600,120"/><path class="w2" fill="none" stroke="#38bdf8" stroke-width="2" d="M0,145 Q130,205 260,145 T520,145 T780,145 T1040,145 T1300,145 T1560,145 T1600,145"/></svg><div class="eq-bg"><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div></div></div>
+<div id="call-modal"><div class="call-top"><div class="call-av" id="c-av">О</div><div class="call-name" id="c-num">Олег</div><div class="call-st" id="c-st">Вхідний дзвінок</div></div><div class="call-btns"><button class="c-btn c-end" onclick="callCmd('hangup')"><i data-lucide="phone-off" style="width:36px;height:36px"></i></button><button class="c-btn c-ans" id="w-ans" onclick="callCmd('answer')"><i data-lucide="phone" style="width:36px;height:36px"></i></button></div></div>
+<div class="top"><div class="apps-grp">
+<button class="tab t-rad active" id="t-r" onclick="showTab('radio')"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="2.5" fill="#fff"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.3 4.7a10.2 10.2 0 0 1 0 14.6M4.7 19.3a10.2 10.2 0 0 1 0-14.6"/></svg></button>
+<button class="tab t-yt" onclick="fetch('/api/cmd?c=yt');window.open('https://youtube.com','_blank')"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#fff" stroke-width="2"/><polygon points="10.2,8.5 16.2,12 10.2,15.5" fill="#fff"/></svg></button>
+<button class="tab t-ph" id="t-p" onclick="showTab('phone')"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M20 15.5c-1.2 0-2.4-.2-3.5-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg></button></div>
+<div class="clock-box"><div class="time-grp"><div class="clk-time" id="clk-t">15:59</div><div class="clk-dt-big" id="clk-d"><b>Четвер</b>3 грудня</div></div>
+<div class="w-box" id="w-box"><div id="w-ic" style="display:flex;align-items:center"><svg width="50" height="50" viewBox="0 0 36 36"><path d="M25 20a12 12 0 0 1-14-14 12 12 0 1 0 14 14z" fill="#fde047"/></svg></div><div class="w-temp" id="w-t">+2°</div></div></div>
+<button class="tab t-set" id="t-s" onclick="showTab('set')"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+<div class="content"><div class="grid" id="grid"></div><div class="end-hint"><i data-lucide="rotate-ccw" style="width:18px;height:18px"></i></div>
+<div class="phone-wrap" id="phone-box"><div class="p-subtabs"><button class="p-tab active" id="pt-rec" onclick="showPTab('rec')"><i data-lucide="clock" style="width:18px;height:18px"></i>Останні</button><button class="p-tab" id="pt-con" onclick="showPTab('con')"><i data-lucide="users" style="width:18px;height:18px"></i><span id="cnt-lbl">Контакти</span></button><button class="p-tab" id="pt-fav" onclick="showPTab('fav')"><i data-lucide="star" style="width:18px;height:18px"></i>Обрані</button><button class="p-tab" id="pt-dial" onclick="showPTab('dial')"><i data-lucide="grid-3x3" style="width:18px;height:18px"></i>Клавіатура</button><button class="p-tab" style="flex:0.42;background:#0f766e;color:#fff" id="btn-sync" onclick="syncBook()"><i data-lucide="refresh-cw" style="width:20px;height:20px"></i></button></div><div class="p-body" id="p-body"></div></div>
+<div class="set-wrap" id="set-box"><div class="set-nav"><button class="set-cat active" id="sc-disp" onclick="showSetCat('disp')"><i data-lucide="sun" style="width:20px;height:20px"></i>Екран і тема</button><button class="set-cat" id="sc-bg" onclick="showSetCat('bg')"><i data-lucide="sparkles" style="width:20px;height:20px"></i>Фон</button><button class="set-cat" id="sc-eq" onclick="showSetCat('eq')"><i data-lucide="sliders" style="width:20px;height:20px"></i>Еквалайзер</button><button class="set-cat" id="sc-net" onclick="showSetCat('net')"><i data-lucide="radio" style="width:20px;height:20px"></i>Радіо і книга</button><button class="set-cat" id="sc-sys" onclick="showSetCat('sys')"><i data-lucide="power" style="width:20px;height:20px"></i>Система</button></div><div class="set-pane" id="set-pane"></div></div></div>
+<div class="bottom"><div class="now-title" id="title">Оберіть станцію</div><div id="br-tag" style="display:none;font-size:17px;font-weight:900;color:#4ade80;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);border-radius:8px;padding:3px 9px;flex-shrink:0"></div><div class="now-sep"></div><div class="now-track" id="track-box"><div class="now-sub" id="sub"></div></div></div>
+<script>
+let stations=[],activeIdx=-1,page=0,night=false,dialStr='',histData=[],contacts=[],favs=[],pTab='rec',abcFilter='',callSec=0,callActive=false;
+let setCat='disp',isLight=localStorage.getItem('car_light')==='1',eqMode=localStorage.getItem('car_eq')||'flat',bgMode=localStorage.getItem('car_bg')||'wave',themeMode=localStorage.getItem('car_tmode')||'auto',lastW={};
+// ACC_MAP — цвета акцентов (кнопки, подсветка, выделение). Ключи: blue, red, green, amber. Значение — hex, например #d97706.
+const ACC_MAP={blue:'#2563eb',red:'#dc2626',green:'#059669',amber:'#d97706'};
+let accName=localStorage.getItem('car_acc_name')||'blue',accCol=ACC_MAP[accName]||'#2563eb';
+let eqVals=JSON.parse(localStorage.getItem('car_eq10')||'[0,0,0,0,0,0,0,0,0,0]');
+const cols=['#2563eb','#dc2626','#059669','#d97706','#7c3aed','#0891b2','#e11d48'];
+const avCol=n=>cols[(n.charCodeAt(0)||0)%cols.length];
+const icDraw=()=>setTimeout(()=>{if(window.lucide)lucide.createIcons()},0);
+function applyTheme(){document.body.classList.toggle('light',isLight);accCol=ACC_MAP[accName]||'#2563eb';document.documentElement.style.setProperty('--acc',accCol)}
+function setAcc(n){accName=n;localStorage.setItem('car_acc_name',n);fetch('/api/prefs?accName='+n);applyTheme();renderSet()}
+function setThemeMode(m){themeMode=m;localStorage.setItem('car_tmode',m);fetch('/api/prefs?tmode='+m);syncSunTheme();renderSet()}
+function setBg(m){bgMode=m;localStorage.setItem('car_bg',m);fetch('/api/prefs?bg='+m);const el=document.getElementById('m-bg');el.classList.remove('mode-wave','mode-bars','mode-glow','mode-none','mode-mesh','mode-plasma','mode-rainbow');el.classList.add('mode-'+m);renderSet()}
+function syncSunTheme(){if(themeMode==='dark'){isLight=false;night=false}else if(themeMode==='light'){isLight=true;night=false}else if(lastW&&lastW.sunrise&&lastW.sunset){const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');const day=(hm>=lastW.sunrise&&hm<lastW.sunset);isLight=day;night=!day}applyTheme();document.getElementById('night').style.display=night?'block':'none'}
+async function sendEq10(){localStorage.setItem('car_eq10',JSON.stringify(eqVals));await fetch('/api/eq10?g='+eqVals.join(','))}
+function applyPreset(nm,arr){eqMode=nm;localStorage.setItem('car_eq',nm);eqVals=[...arr];sendEq10();renderSet()}
+function updBand(i,v){eqMode='Custom';eqVals[i]=Number(v);document.getElementById('ev-'+i).innerText=(v>0?'+':'')+v;sendEq10()}
+function showSetCat(c){setCat=c;['disp','bg','eq','net','sys'].forEach(x=>document.getElementById('sc-'+x).classList.toggle('active',x===c));renderSet()}
+function renderSet(){const p=document.getElementById('set-pane');
+if(setCat==='disp'){p.innerHTML=`<button class="set-opt ${themeMode==='auto'?'on':''}" onclick="setThemeMode('auto')"><i data-lucide="sunrise" style="width:28px;height:28px;color:#facc15"></i>Авто по сонцю</button>
+<button class="set-opt ${themeMode==='dark'?'on':''}" onclick="setThemeMode('dark')"><i data-lucide="moon" style="width:28px;height:28px;color:#38bdf8"></i>Темна тема</button>
+<button class="set-opt ${themeMode==='light'?'on':''}" onclick="setThemeMode('light')"><i data-lucide="sun" style="width:28px;height:28px;color:#f59e0b"></i>Світла тема</button>
+<button class="set-opt ${night?'on':''}" onclick="night=!night;document.getElementById('night').style.display=night?'block':'none';renderSet()"><i data-lucide="eye-off" style="width:28px;height:28px;color:#a855f7"></i>Нічне приглушення</button>
+<div class="set-opt" style="grid-column:1/-1;min-height:76px;flex-direction:row;gap:18px"><span>Колір акценту</span><div class="col-dots">${[['blue','#2563eb'],['red','#dc2626'],['green','#059669'],['amber','#d97706']].map(([nm,hx])=>`<div class="cdot" style="background:${hx};${accName===nm?'transform:scale(1.24);box-shadow:0 0 12px #fff':''}" onclick="setAcc('${nm}')"></div>`).join('')}</div></div>`}
+else if(setCat==='bg'){const bgs=[['wave','Музична хвиля','Живі неонові хвилі'],['bars','Еквалайзер','Пульсуючі смуги спектру'],['mesh','Матриця 3D','Об’ємна зелена 3D-сітка'],['plasma','Плазма нитки','Світлові нитки та іскри'],['rainbow','Райдужний спектр','Кольорові смуги та хвилі'],['glow','Неонове сяйво','М’яке підсвічування центру'],['none','Чистий темний','Без анімації для ночі']];p.innerHTML=bgs.map(([id,nm,ds])=>`<button class="set-opt ${bgMode===id?'on':''}" onclick="setBg('${id}')"><span>${nm}</span><span style="font-size:14px;color:#94a3b8;font-weight:600">${ds}</span></button>`).join('')}
+else if(setCat==='eq'){const frqs=['31','62','125','250','500','1k','2k','4k','8k','16k'],prs=[['Flat',[0,0,0,0,0,0,0,0,0,0]],['Бас+',[8,6,4,1,0,0,0,1,2,3]],['Рок',[6,4,2,-1,-2,-1,2,4,6,6]],['Вокал',[-2,-2,0,3,5,6,5,3,1,0]]];p.innerHTML=`<div class="eq-box"><div class="eq-pre">${prs.map(([nm,arr])=>`<button class="eq-pbtn ${eqMode===nm?'on':''}" onclick="applyPreset('${nm}',[${arr}])">${nm}</button>`).join('')}</div><div class="eq-sliders">${frqs.map((f,i)=>`<div class="eq-col"><span class="eq-val" id="ev-${i}">${eqVals[i]>0?'+':''}${eqVals[i]}</span><input class="eq-rng" type="range" min="-12" max="12" step="1" value="${eqVals[i]}" oninput="updBand(${i},this.value)"><span class="eq-frq">${f}</span></div>`).join('')}</div></div>`}
+else if(setCat==='net'){p.innerHTML=`<button class="set-opt" id="btn-upd" onclick="updStations()"><i data-lucide="radio" style="width:28px;height:28px;color:#38bdf8"></i>Оновити станції</button><button class="set-opt" onclick="syncBook()"><i data-lucide="refresh-cw" style="width:28px;height:28px;color:#22c55e"></i>Оновити контакти</button>`}
+else if(setCat==='sys'){p.innerHTML=`<button class="set-opt" onclick="fetch('/api/sys?a=reboot')"><i data-lucide="rotate-cw" style="width:28px;height:28px;color:#4ade80"></i>Перезавантажити</button><button class="set-opt" onclick="fetch('/api/sys?a=desktop')"><i data-lucide="monitor" style="width:28px;height:28px;color:#f87171"></i>Робочий стіл</button>`}
+icDraw()}
+function makeCall(n){const t=n||dialStr;if(t)fetch('/api/call?a=dial:'+encodeURIComponent(t))}
+async function toggleFav(nm,num,e){e.stopPropagation();upd(await(await fetch(`/api/fav?name=${encodeURIComponent(nm)}&num=${encodeURIComponent(num)}`)).json())}
+function rowHtml(x){const isF=favs.some(f=>f.num===x.num),ini=(x.name||'?')[0].toUpperCase(),sn=x.name.replace(/['"`\\]/g,'');return `<div class="c-row" onclick="makeCall('${x.num}')"><div class="av" style="background:${avCol(x.name)}">${ini}</div><div class="c-info"><div class="c-nm">${x.name}</div><div class="c-ph">${x.num}</div></div><button class="fav-star ${isF?'on':''}" onclick="toggleFav('${sn}','${x.num}',event)"><i data-lucide="star" style="width:22px;height:22px"></i></button><div style="width:44px;height:44px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="phone" style="width:20px;height:20px"></i></div></div>`}
+function renderPhone(){const b=document.getElementById('p-body');
+if(pTab==='rec'){b.innerHTML=`<div class="scroll-list">${histData.map(rowHtml).join('')||'<div style="color:#94a3b8;padding:20px">Список порожній</div>'}</div>`}
+else if(pTab==='con'){const lets=['ВСІ','А','Б','В','Г','Ґ','Д','Е','Є','Ж','З','І','Ї','К','Л','М','Н','О','П','Р','С','Т','У','Ф','Х','Ц','Ч','Ш','Щ','Ь','Ю','Я','A','B','C','D','E','G','K','M','O','P','S','T'],fl=abcFilter?contacts.filter(c=>c.name.toUpperCase().startsWith(abcFilter)):contacts.slice(0,80);b.innerHTML=`<div class="scroll-list">${fl.map(rowHtml).join('')}</div><div class="abc-bar">${lets.map(l=>`<button class="abc-btn ${(l==='ВСІ'&&!abcFilter)||abcFilter===l?'active':''}" onclick="abcFilter='${l==='ВСІ'?'':l}';renderPhone()">${l}</button>`).join('')}</div>`}
+else if(pTab==='fav'){b.innerHTML=`<div class="fav-grid">${favs.map(f=>`<div class="fav-card" onclick="makeCall('${f.num}')"><div class="fav-av" style="background:${avCol(f.name)}">${(f.name||'?')[0].toUpperCase()}</div><div class="c-nm">${f.name}</div><div class="c-ph">${f.num}</div></div>`).join('')||'<div style="color:#94a3b8;padding:20px">Натисніть ★ біля контакту</div>'}</div>`}
+else if(pTab==='dial'){const kPad=['1','2','3','4','5','6','7','8','9','+','0','#'],dig=dialStr.replace(/\D/g,''),m=dig.length>=2?contacts.filter(c=>c.num.replace(/\D/g,'').includes(dig)).slice(0,12):histData.slice(0,8);b.innerHTML=`<div class="dial-pad"><div class="dial-disp"><div class="dial-inp">${dialStr}</div><button class="dial-del" onclick="dialStr=dialStr.slice(0,-1);renderPhone()"><i data-lucide="delete" style="width:22px;height:22px"></i></button></div><div class="keys">${kPad.map(k=>`<button class="k-btn" onclick="if(dialStr.length<16){dialStr+='${k}';renderPhone()}">${k}</button>`).join('')}</div><button class="k-call" onclick="makeCall()"><i data-lucide="phone" style="width:22px;height:22px"></i>Виклик</button></div><div class="scroll-list">${m.map(rowHtml).join('')}</div>`}
+icDraw()}
+function showPTab(t){pTab=t;['rec','con','fav','dial'].forEach(x=>document.getElementById('pt-'+x).classList.toggle('active',x===t));renderPhone()}
+async function loadContacts(){const r=await(await fetch('/api/contacts')).json();contacts=r.contacts||[];document.getElementById('cnt-lbl').innerText=`Контакти (${contacts.length})`;if(pTab==='con'||pTab==='dial')renderPhone()}
+async function syncBook(){const b=document.getElementById('btn-sync');if(b)b.style.opacity='0.5';upd(await(await fetch('/api/sync_contacts')).json());await loadContacts();if(b)b.style.opacity='1'}
+function render(){const tot=Math.max(1,Math.ceil(stations.length/8));const gEl=document.getElementById('grid');gEl.classList.toggle('first-pg',page===0);gEl.classList.toggle('last-pg',page===tot-1&&tot>1);
+const sl=stations.slice(page*8,page*8+8);gEl.innerHTML=sl.map((s,k)=>{const i=page*8+k,ini=s.name.replace(/[^A-Za-zА-Яа-яІіЇїЄє0-9]/g,'').slice(0,3).toUpperCase()||'FM',ic=s.logo?`<img class="logo" src="${s.logo}" onerror="this.onerror=null;this.src='/logos/st_${i}.svg'">`:`<div class="badge">${ini}</div>`;return `<div class="card ${i===activeIdx?'playing':''}" onclick="if(!swiped)play(${i})">${ic}<div class="st-box"><div class="st-name">${s.name}</div></div></div>`}).join('');
+setTimeout(()=>{document.querySelectorAll('.st-box').forEach(b=>{const t=b.firstElementChild,over=b.clientWidth-t.scrollWidth-4;if(over<0){b.classList.add('long');t.style.setProperty('--dx',over+'px');t.classList.add('run')}})},40);icDraw()}
+async function play(i){if(i===activeIdx){await fetch('/api/cmd?c=toggle');return}upd(await(await fetch('/api/play?idx='+i)).json())}
+async function callCmd(a){await fetch('/api/call?a='+a)}
+function showTab(t){['radio','phone','set'].forEach((x,k)=>document.getElementById(['t-r','t-p','t-s'][k]).classList.toggle('active',x===t));document.getElementById('grid').style.display=t==='radio'?'grid':'none';document.getElementById('phone-box').style.display=t==='phone'?'flex':'none';document.getElementById('set-box').style.display=t==='set'?'flex':'none';document.querySelector('.bottom').style.display=t==='radio'?'flex':'none';if(t==='phone')renderPhone();if(t==='set')renderSet()}
+async function updStations(){const b=document.getElementById('btn-upd');if(b)b.innerText='Оновлення...';await fetch('/api/refresh');location.reload()}
+function upd(d){const needR=(d.stations&&d.stations.length!==stations.length)||(d.idx!==activeIdx);if(d.stations)stations=d.stations;
+if(d.prefs){if(d.prefs.accName&&d.prefs.accName!==accName){accName=d.prefs.accName;applyTheme()}if(d.prefs.tmode&&d.prefs.tmode!==themeMode){themeMode=d.prefs.tmode;syncSunTheme()}if(d.prefs.bg&&d.prefs.bg!==bgMode){bgMode=d.prefs.bg;const el=document.getElementById('m-bg');el.classList.remove('mode-wave','mode-bars','mode-glow','mode-none','mode-mesh','mode-plasma','mode-rainbow');el.classList.add('mode-'+bgMode)}}
+if(d.favs)favs=d.favs;if(d.history)histData=d.history;if(d.idx!==activeIdx&&d.idx>=0)page=Math.floor(d.idx/8);activeIdx=d.idx;document.getElementById('m-bg').classList.toggle('paused',activeIdx<0);if(needR)render();
+const bt=document.querySelector('.bottom'),tt=document.getElementById('title'),sb=document.getElementById('sub'),tb=document.getElementById('track-box'),sp=document.querySelector('.now-sep'),br=document.getElementById('br-tag');
+tt.innerText=d.title;if(d.br){br.style.display='block';br.innerText=d.br}else{br.style.display='none'}sp.style.display=d.sub?'block':'none';
+if(sb.innerText!==d.sub){sb.classList.remove('run');bt.classList.remove('wide');sb.innerText=d.sub;setTimeout(()=>{const used=tt.offsetWidth+(d.br?br.offsetWidth+14:0)+(d.sub?30:0)+36;if(d.sub&&(used+sb.scrollWidth>bt.clientWidth)){bt.classList.add('wide');const over=tb.clientWidth-sb.scrollWidth-6;if(over<0){sb.style.setProperty('--dx',over+'px');sb.classList.add('run')}}},50)}
+if(d.weather&&d.weather.temp){lastW=d.weather;document.getElementById('w-t').innerText=d.weather.temp;if(themeMode==='auto')syncSunTheme()}
+const cm=document.getElementById('call-modal');if(d.call&&d.call.active){cm.style.display='flex';const disp=d.call.name||d.call.number;document.getElementById('c-num').innerText=disp;document.getElementById('c-av').innerText=(disp[0]||'📞').toUpperCase();document.getElementById('c-av').style.background=avCol(disp);if(d.call.state==='active'){if(!callActive){callActive=true;callSec=0}document.getElementById('c-st').innerText=`Розмова • ${String(Math.floor(callSec/60)).padStart(2,'0')}:${String(callSec%60).padStart(2,'0')}`}else{callActive=false;document.getElementById('c-st').innerText=d.call.state==='incoming'?'Вхідний дзвінок':'Виклик...'}document.getElementById('w-ans').style.display=d.call.state==='incoming'?'flex':'none'}else{cm.style.display='none';callActive=false}}
+function updClock(){const n=new Date(),days=['Неділя','Понеділок','Вівторок','Середа','Четвер','П’ятниця','Субота'],mons=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];document.getElementById('clk-t').innerText=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');document.getElementById('clk-d').innerHTML='<b>'+days[n.getDay()]+'</b>'+n.getDate()+' '+mons[n.getMonth()]}
+let sx=0,swiped=false;const gr=document.getElementById('grid');gr.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;swiped=false},{passive:true});gr.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){swiped=true;const tot=Math.ceil(stations.length/8);page=(page+(dx<0?1:-1)+tot)%tot;render()}});
+let vuLevels=new Array(24).fill(0.05);
+setInterval(async()=>{if(activeIdx<0||bgMode==='none')return;try{const r=await(await fetch('/api/vu')).json(),v=r.v||[];if(!v.length)return;vuLevels=v;if(bgMode==='bars'){document.querySelectorAll('.eq-bar').forEach((b,i)=>{const val=v[i%v.length]||0.05;b.style.animation='none';b.style.height=Math.round(24+val*315)+'px';b.style.opacity=(0.15+val*0.35).toFixed(2)})}else if(bgMode==='wave'){const bass=Math.max(v[0],v[1],v[2]);const sv=document.querySelector('#m-bg svg');if(sv){sv.style.transform=`scaleY(${(0.65+bass*1.95).toFixed(2)})`;sv.style.opacity=(0.14+bass*0.32).toFixed(2)}}else if(bgMode==='glow'){const bass=Math.max(v[0],v[1],v[2]);const bg=document.getElementById('m-bg');if(bg)bg.style.filter=`brightness(${(0.85+bass*0.75).toFixed(2)})`}}catch(e){}},65);
+applyTheme();sendEq10();updClock();setInterval(updClock,1000);setInterval(()=>{if(callActive)callSec++},1000);// 1200 мс — интервал опроса /api/state (трек, звонок, погода, настройки). Больше значение — реже обновления, меньше — чаще.
+setInterval(async()=>upd(await(await fetch('/api/state')).json()),1200);
+(async()=>{const d=await(await fetch('/api/state')).json();stations=d.stations||[];histData=d.history||[];favs=d.favs||[];render();upd(d);await loadContacts();icDraw()})();
+</script><script src="/viz.js"></script></body></html>

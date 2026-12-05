@@ -1,0 +1,17 @@
+# Персональные/телефонные данные (не должны попадать в git)
+contacts.json
+call_log.json
+favorites.json
+*.vcf
+
+# Локальные пользовательские настройки конкретного устройства
+prefs.json
+
+# Резервные копии и снапшоты
+*.bak
+/*.tar.gz
+
+# Python
+__pycache__/
+*.pyc
+sync_from_pi.sh

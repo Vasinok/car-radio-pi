@@ -1,0 +1,555 @@
+[
+  {
+    "name": "Dr.DIO Radio",
+    "genre": "Ambient",
+    "url": "https://drdio.studio/stream/live.mp3",
+    "logo": "https://drdio.studio/static/channel_avatar.png",
+    "pin": true
+  },
+  {
+    "name": "Rock Ballads",
+    "genre": "Rock",
+    "url": "http://online.radioroks.ua/RadioROKS_Ballads",
+    "logo": "/logos/st_1.svg"
+  },
+  {
+    "name": "Радио НВ",
+    "genre": "News",
+    "url": "http://91.218.212.84:8000/radionv.mp3",
+    "logo": "https://d3e54v103j8qbb.cloudfront.net/static/designer_favicon.5ea478d03e.png"
+  },
+  {
+    "name": "Radio ROCKS Kyiv 103.6FM HD",
+    "genre": "Classic rock",
+    "url": "https://online.radioroks.ua/RadioROKS_HD",
+    "logo": "https://upload.wikimedia.org/wikipedia/uk/b/be/Logo_radio_roks.png"
+  },
+  {
+    "name": "Люкс FМ 103.1",
+    "genre": "Music",
+    "url": "http://lux.radio.tvstitch.com/kyiv/lux_adv_sd",
+    "logo": "https://lux.fm/favicons/apple-touch-icon.png"
+  },
+  {
+    "name": "Kiss FM Ukrainian",
+    "genre": "Dance",
+    "url": "https://online.kissfm.ua/KissFM_Ukr",
+    "logo": "/logos/st_5.svg"
+  },
+  {
+    "name": "Kiss FM 106.5",
+    "genre": "Music",
+    "url": "http://online.kissfm.ua/KissFM",
+    "logo": "/logos/st_6.svg"
+  },
+  {
+    "name": "Хіт FM",
+    "genre": "320kbps",
+    "url": "https://online.hitfm.ua/HitFM_HD",
+    "logo": "https://www.hitfm.ua/static/img/fav-icon/apple-icon-120x120.png"
+  },
+  {
+    "name": "106.5 Kiss FM",
+    "genre": "Dance",
+    "url": "https://online.kissfm.ua/KissFM_HD",
+    "logo": "/logos/st_8.svg"
+  },
+  {
+    "name": "TRANCE IS STAR RADIO",
+    "genre": "Best music for you",
+    "url": "https://myradio24.org/tisradio",
+    "logo": "https://abs.twimg.com/favicons/twitter.2.ico"
+  },
+  {
+    "name": "Мелодія FM",
+    "genre": "Pop",
+    "url": "https://online.melodiafm.ua/MelodiaFM",
+    "logo": "https://cdn.onlineradiobox.com/img/l/6/26.v35.png"
+  },
+  {
+    "name": "Lounge FM",
+    "genre": "Chillout",
+    "url": "https://cast.mediaonline.net.ua/loungefm320",
+    "logo": "/logos/st_11.svg"
+  },
+  {
+    "name": "Radio ROKS Hard'n'Heavy",
+    "genre": "Hard rock",
+    "url": "http://online.radioroks.ua/RadioROKS_HardnHeavy_HD",
+    "logo": "/logos/st_12.svg"
+  },
+  {
+    "name": "Хіт ФМ Українські хіти",
+    "genre": "Pop",
+    "url": "http://online.hitfm.ua/HitFM_Ukr",
+    "logo": "https://www.hitfm.ua/static/img/fav-icon/apple-icon-120x120.png"
+  },
+  {
+    "name": "Радіо П'ятниця",
+    "genre": "Information",
+    "url": "https://cast.mediaonline.net.ua/radiopyatnica320",
+    "logo": "/logos/st_14.svg"
+  },
+  {
+    "name": "Hit FM",
+    "genre": "FM",
+    "url": "http://195.95.206.17/HitFM",
+    "logo": "https://www.hitfm.ua/static/img/fav-icon/apple-icon-120x120.png"
+  },
+  {
+    "name": "Radio Svoboda (Радіо Свобода)",
+    "genre": "News",
+    "url": "https://n04.radiojar.com/hcrb063nn3quv?rj-ttl=5&rj-tok=AAABijO2KqMAvyNNc6ijVnKFQA",
+    "logo": "/logos/st_16.svg"
+  },
+  {
+    "name": "Radio Relax Christmas",
+    "genre": "Misc",
+    "url": "https://online.radiorelax.ua/RadioRelax_Christmas_HD",
+    "logo": "/logos/st_17.svg"
+  },
+  {
+    "name": "Lounge FM Terrace",
+    "genre": "Lounge",
+    "url": "https://cast.mediaonline.net.ua/terrace320",
+    "logo": "/logos/st_18.svg"
+  },
+  {
+    "name": "Kiss FM Deep",
+    "genre": "Deep",
+    "url": "https://online.kissfm.ua/KissFM_Deep",
+    "logo": "https://play.tavr.media/static/image/header_menu/kiss_deep_210x210.png"
+  },
+  {
+    "name": "Radio Relax",
+    "genre": "Easy listening",
+    "url": "https://online.radiorelax.ua/RadioRelax",
+    "logo": "/logos/st_20.svg"
+  },
+  {
+    "name": "Kiss FM Ukraine HD",
+    "genre": "FM",
+    "url": "https://online.kissfm.ua/KissFM_Ukr_HD",
+    "logo": "/logos/st_21.svg"
+  },
+  {
+    "name": "KissFm Deep",
+    "genre": "Electronic",
+    "url": "http://online.kissfm.ua/KissFM_Deep_Live",
+    "logo": "/logos/st_22.svg"
+  },
+  {
+    "name": "Гуляй Радіо",
+    "genre": "128 kbit/s",
+    "url": "https://online.radioplayer.ua/GuliayRadio",
+    "logo": "https://www.guliayradio.ua/favicon.ico"
+  },
+  {
+    "name": "РАДІОПІХОТА",
+    "genre": "Metal",
+    "url": "https://online.pihota.fm/listen/radio/aac64",
+    "logo": "/logos/st_24.svg"
+  },
+  {
+    "name": "1.FM - Amsterdam Trance",
+    "genre": "Eastern-europe",
+    "url": "https://strm112.1.fm/atr_mobile_mp3",
+    "logo": "https://ui-avatars.com/api/?name=1.FM+-+Amsterdam+Trance&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+  },
+  {
+    "name": "Єдині новини",
+    "genre": "FM",
+    "url": "https://online-news.radioplayer.ua/RadioNews",
+    "logo": "/logos/st_26.svg"
+  },
+  {
+    "name": "Brokenbeats",
+    "genre": "Atmospheric",
+    "url": "https://stream.brokenbeats.net/tune",
+    "logo": "http://brokenbeats.net/favicon.ico"
+  },
+  {
+    "name": "Радіо Максимум 94.2",
+    "genre": "Music",
+    "url": "http://lux.radio.tvstitch.com/kyiv/max_adv_sd",
+    "logo": "https://maximum.fm/assets/images/favicons/favicon-96x96.png?v=53"
+  },
+  {
+    "name": "Люкс ФМ – Chill and Relax",
+    "genre": "Chill",
+    "url": "https://lux.radio.tvstitch.com/chill-sd",
+    "logo": "https://slukhay.com/uploads/2026/2/3/0fc2953e-4564-4e15-8368-4600ac738071.png"
+  },
+  {
+    "name": "Мелодія FM 95.2",
+    "genre": "Music",
+    "url": "http://online.melodiafm.ua/MelodiaFM",
+    "logo": "/logos/st_30.svg"
+  },
+  {
+    "name": "Наше Радіо 107.9",
+    "genre": "Music",
+    "url": "http://online.nasheradio.ua/NasheRadio",
+    "logo": "/logos/st_31.svg"
+  },
+  {
+    "name": "Люкс ФМ – Українські хіти",
+    "genre": "Ukraine",
+    "url": "https://lux.radio.tvstitch.com/ukrayinski-hiti-sd",
+    "logo": "https://slukhay.com/uploads/2026/2/3/0e404084-9364-4afb-a3ee-709d3ea0fcae.png"
+  },
+  {
+    "name": "109FM",
+    "genre": "House",
+    "url": "https://solid48.streamupsolutions.com/proxy/cfujtbgw/109fm",
+    "logo": "/logos/st_33.svg"
+  },
+  {
+    "name": "Прямий FM",
+    "genre": "320 kbit/s",
+    "url": "https://cast.mediaonline.net.ua/prmfm320",
+    "logo": "https://prm.fm/aboutC.png"
+  },
+  {
+    "name": "Радіо Байрактар",
+    "genre": "Propaganda",
+    "url": "https://online.radiobayraktar.ua/RadioBayraktar_HD",
+    "logo": "https://www.radiobayraktar.ua/favicon.ico"
+  },
+  {
+    "name": "REPLAY NEWS - Українська       Нов",
+    "genre": "News",
+    "url": "https://replaynewsuk.ice.infomaniak.ch/replaynewsuk-128.mp3",
+    "logo": "https://www.publicsante.com/BIENVENU/LOGO%20REPLAY%20NEWS-UK.png"
+  },
+  {
+    "name": "RadioRelax_Instrumental_HD",
+    "genre": "FM",
+    "url": "https://online.radiorelax.ua/RadioRelax_Instrumental_HD",
+    "logo": "/logos/st_37.svg"
+  },
+  {
+    "name": "FM Disco Melody",
+    "genre": "Disco",
+    "url": "https://online.melodiafm.ua/MelodiaFM_Disco",
+    "logo": "/logos/st_38.svg"
+  },
+  {
+    "name": "7 Rays Radio",
+    "genre": "Ambient",
+    "url": "https://7rays.stream.laut.fm/7rays",
+    "logo": "https://7promeniv.com.ua/images/Seven_Rays_Mix/7RaysRadioLogoNew.jpg"
+  },
+  {
+    "name": "Радіо Накипіло / Radio Nakypilo",
+    "genre": "Electronic",
+    "url": "https://radiostream.nakypilo.ua/full",
+    "logo": "https://radio.nakypilo.ua/wp-content/uploads/2021/09/cropped-radio_logo_favicon-1-192x192.png"
+  },
+  {
+    "name": "Avtoradio",
+    "genre": "FM",
+    "url": "https://cast.mediaonline.net.ua/avtoradio",
+    "logo": "https://seeklogo.com/images/A/avtoradio-ukraine-logo-DA7978C0E1-seeklogo.com.png"
+  },
+  {
+    "name": "Авторадіо",
+    "genre": "Information",
+    "url": "https://cast.mediaonline.net.ua/avtoradio320",
+    "logo": "/logos/st_42.svg"
+  },
+  {
+    "name": "Радіо Світанок",
+    "genre": "Catholic",
+    "url": "https://online.radiosvitanok.org.ua/live",
+    "logo": "https://radiosvitanok.org.ua/wp-content/uploads/2026/10/299790538_598145285204565_1668006528117048967_n.png"
+  },
+  {
+    "name": "True Black Metal Radio",
+    "genre": "Black metal",
+    "url": "http://trueblackmetalradio.com:666/radio",
+    "logo": "/logos/st_44.svg"
+  },
+  {
+    "name": "Українське радіо",
+    "genre": "News",
+    "url": "http://91.218.213.49:8000/ur1-mp3",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Ukrainske_Radio_%282022%29.svg/960px-Ukrainske_Radio_%282022%29.svg.png"
+  },
+  {
+    "name": "RockRadio UA (РокРадіо UA)",
+    "genre": "Rock ua",
+    "url": "https://rockradioua.online:8433/rock_256",
+    "logo": "https://rockradioua.online/wp-content/themes/rock-radio/favicon/apple-touch-icon.png"
+  },
+  {
+    "name": "1000 HITS 80s",
+    "genre": "Eastern-europe",
+    "url": "https://c2.auracast.net:8048/stream",
+    "logo": "https://ui-avatars.com/api/?name=1000+HITS+80s&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+  },
+  {
+    "name": "Radio ROCKS Новий Рок 103.6FM HD",
+    "genre": "Alternative rock",
+    "url": "https://online.radioroks.ua/RadioROKS_NewRock_HD",
+    "logo": "https://upload.wikimedia.org/wikipedia/uk/b/be/Logo_radio_roks.png"
+  },
+  {
+    "name": "SOULLESS",
+    "genre": "Deep house",
+    "url": "https://soullessradio.com/listen/soulless/radio.mp3",
+    "logo": "https://soullessradio.com/site/img/default_cover.png"
+  },
+  {
+    "name": "K-Pop 24",
+    "genre": "Kpop",
+    "url": "https://lux.radio.tvstitch.com/k-pop-sd",
+    "logo": "https://slukhay.com/uploads/2026/2/12/bfd86efc-78e8-4124-8815-c8849ca2a1b7.png"
+  },
+  {
+    "name": "Radio Roks HD",
+    "genre": "FM",
+    "url": "http://online.radioroks.ua/RadioROKS_HD",
+    "logo": "/logos/st_51.svg"
+  },
+  {
+    "name": "Мелодія FM Romantic",
+    "genre": "Oldies",
+    "url": "http://online.melodiafm.ua/MelodiaFM_Romantic_Live",
+    "logo": "/logos/st_52.svg"
+  },
+  {
+    "name": "DJFM.UA [MP3 256k]",
+    "genre": "FM",
+    "url": "https://cast.fex.net/djfm_x",
+    "logo": "/logos/st_53.svg"
+  },
+  {
+    "name": "PowerFM",
+    "genre": "Information",
+    "url": "https://cast.brg.ua/powerfm_main_public_mp3_hq",
+    "logo": "/logos/st_54.svg"
+  },
+  {
+    "name": "Kyiv 98 FM",
+    "genre": "Local news",
+    "url": "https://cdn.vsnw.net:8943/kyiv_fm_128k",
+    "logo": "https://radio.kyiv.media/favicon/apple-touch-icon.png"
+  },
+  {
+    "name": "Lux FM",
+    "genre": "Classical",
+    "url": "https://streamvideo.luxnet.ua/lux/smil:lux.stream.smil/playlist.m3u8",
+    "logo": "https://lux.fm/images/logo-lux.svg"
+  },
+  {
+    "name": "ProgressiveUA",
+    "genre": "Deep house",
+    "url": "http://92.5.38.24:8000/radio.mp3",
+    "logo": "/logos/st_57.svg"
+  },
+  {
+    "name": "Radio Jazz Christmas",
+    "genre": "Misc",
+    "url": "https://online.radiojazz.ua/RadioJazz_Christmas_HD",
+    "logo": "/logos/st_58.svg"
+  },
+  {
+    "name": "Dreams Одесса",
+    "genre": "Eastern-europe",
+    "url": "https://listen2.myradio24.com/dreams",
+    "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Fmyradio24.org&size=128"
+  },
+  {
+    "name": "Megapolis FM 105.2 Kryvyi Rih",
+    "genre": "Pop",
+    "url": "https://cast.megapolis.fm/listen/kryvyi_rih/radio.mp3",
+    "logo": "/logos/st_60.svg"
+  },
+  {
+    "name": "Люкс ФМ – Золоті хіти",
+    "genre": "Retro",
+    "url": "https://lux.radio.tvstitch.com/zoloti-hiti-sd",
+    "logo": "https://slukhay.com/uploads/2026/2/3/17d5d5ad-928a-4dc1-aed5-f86babdea9b4.png"
+  },
+  {
+    "name": "Люкс ФМ – Сучасні хіти",
+    "genre": "FM",
+    "url": "https://lux.radio.tvstitch.com/suchasni-hiti-sd",
+    "logo": "https://slukhay.com/uploads/2026/2/3/a1200b2f-4914-4430-81cf-d6d4b6bf6f73.png"
+  },
+  {
+    "name": "Львівська хвиля (32 кбіт/с)",
+    "genre": "FM",
+    "url": "http://onair.lviv.fm:8000/lviv32.fm",
+    "logo": "/logos/st_63.svg"
+  },
+  {
+    "name": "Громадське радіо",
+    "genre": "News",
+    "url": "http://91.218.212.67:8000/stream-ps-hi",
+    "logo": "/logos/st_64.svg"
+  },
+  {
+    "name": "Radio Gold Ukraine",
+    "genre": "FM",
+    "url": "https://online.radioplayer.ua/RadioGold",
+    "logo": "/logos/st_65.svg"
+  },
+  {
+    "name": "Kiss FM Digital HD",
+    "genre": "Dance",
+    "url": "https://online.kissfm.ua/KissFM_Digital_HD",
+    "logo": "/logos/st_66.svg"
+  },
+  {
+    "name": "Наше Радіо 107,9",
+    "genre": "Pop",
+    "url": "https://online.nasheradio.ua/NasheRadio_HD",
+    "logo": "/logos/st_67.svg"
+  },
+  {
+    "name": "Радіо Шлягер FM",
+    "genre": "Information",
+    "url": "https://cast.brg.ua/shanson_main_public_mp3_hq",
+    "logo": "/logos/st_68.svg"
+  },
+  {
+    "name": "Kiss FM Digital SD",
+    "genre": "Dance",
+    "url": "https://online.kissfm.ua/KissFM_Digital",
+    "logo": "/logos/st_69.svg"
+  },
+  {
+    "name": "#1 Oldies",
+    "genre": "Eastern-europe",
+    "url": "http://stream.laut.fm/1-oldies",
+    "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Flaut.fm&size=128"
+  },
+  {
+    "name": "Радіо Relax 101.5",
+    "genre": "Music",
+    "url": "http://online.radiorelax.ua/RadioRelax",
+    "logo": "/logos/st_71.svg"
+  },
+  {
+    "name": "Одесса радио",
+    "genre": "FM",
+    "url": "https://listen6.myradio24.com/odesradio",
+    "logo": "/logos/st_72.svg"
+  },
+  {
+    "name": "Мелодія FM Disco",
+    "genre": "Disco",
+    "url": "https://tavr.tvstitch.com/MelodiaFM_Disco",
+    "logo": "https://static.melodiafm.ua/melodiafm/img/main/85x85.jpg"
+  },
+  {
+    "name": "EuropaRussia",
+    "genre": "Eastern-europe",
+    "url": "http://europarussia.ru:8000/live",
+    "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Feuroparussia.ru&size=128"
+  },
+  {
+    "name": "Radio ROKS Classic Rock",
+    "genre": "Classic rock",
+    "url": "https://online.radioroks.ua/RadioROKS_ClassicRock_HD",
+    "logo": "/logos/st_75.svg"
+  },
+  {
+    "name": "Radio ROKS Ukrainian",
+    "genre": "Rock",
+    "url": "http://online.radioroks.ua/RadioROKS_Ukr_HD",
+    "logo": "/logos/st_76.svg"
+  },
+  {
+    "name": "Радіо Nostalgie 99.0",
+    "genre": "Music",
+    "url": "http://lux.radio.tvstitch.com/kyiv/nst_adv_sd",
+    "logo": "/logos/st_77.svg"
+  },
+  {
+    "name": "Радіо Захід FM+",
+    "genre": "Information",
+    "url": "https://radio.zfm.com.ua:8443/zfm",
+    "logo": "/logos/st_78.svg"
+  },
+  {
+    "name": "Radio Jazz Ukraine HD",
+    "genre": "FM",
+    "url": "http://jazz.ipfm.net/RadioJazz_HD",
+    "logo": "/logos/st_79.svg"
+  },
+  {
+    "name": "Lviv Wave Radio",
+    "genre": "Lviv",
+    "url": "http://onair.lviv.fm:8000/lviv.fm",
+    "logo": "/logos/st_80.svg"
+  },
+  {
+    "name": "Радіо Калуш FM",
+    "genre": "Information",
+    "url": "http://195.182.22.130:8000/Streamogg",
+    "logo": "/logos/st_81.svg"
+  },
+  {
+    "name": "DJFM DANCE",
+    "genre": "Dance",
+    "url": "https://cast.brg.ua/djfmdance_main_public_mp3_hq",
+    "logo": "/logos/st_82.svg"
+  },
+  {
+    "name": "DJFM",
+    "genre": "Eastern-europe",
+    "url": "https://cast.brg.ua/djfm_main_public_mp3_hq",
+    "logo": "https://ui-avatars.com/api/?name=DJFM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true"
+  },
+  {
+    "name": "Hit FM (Modern hits)",
+    "genre": "Dance",
+    "url": "http://online.hitfm.ua/HitFM_Top",
+    "logo": "/logos/st_84.svg"
+  },
+  {
+    "name": "Mj Play FM",
+    "genre": "Country",
+    "url": "https://mjplay.empirecraft.lv/stream",
+    "logo": "https://mjplay.empirecraft.lv/favicon.png"
+  },
+  {
+    "name": "Radio Maria Ukraine",
+    "genre": "Catholic",
+    "url": "http://dreamsiteradiocp.com:8022/stream",
+    "logo": "/logos/st_86.svg"
+  },
+  {
+    "name": "TVA FM (Чернівці)",
+    "genre": "Information",
+    "url": "http://51.83.132.157/128",
+    "logo": "/logos/st_87.svg"
+  },
+  {
+    "name": "Jam progressive",
+    "genre": "Deep house",
+    "url": "https://jam5.uk/listen/progressiveua/radio.mp3",
+    "logo": "/logos/st_88.svg"
+  },
+  {
+    "name": "MFM Ukraine",
+    "genre": "FM",
+    "url": "https://radio.mfm.ua/online128",
+    "logo": "/logos/st_89.svg"
+  },
+  {
+    "name": "Radio NV",
+    "genre": "Christian",
+    "url": "https://online-radio.nv.ua/radionv.mp3",
+    "logo": "/logos/st_90.svg"
+  },
+  {
+    "name": "RadiVo",
+    "genre": "Mix",
+    "url": "https://radivo.thx8te.kh.ua/listen/radivo/radio.mp3",
+    "logo": "https://radivo.thx8te.kh.ua/static/uploads/radivo/album_art.1770827559.png"
+  }
+]
