@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Car Radio Pi — сенсорное веб-радио для одноплатных ПК</title>
+<title>OpenHeadUnit by Vasinok — Открытое автомобильное головное устройство на Linux</title>
 <style>
   :root{
     --bg:#0b0f17;
@@ -191,9 +191,9 @@
 <body>
 <header>
 <nav class="container">
-  <div class="logo" aria-label="Car Radio Pi">
+  <div class="logo" aria-label="OpenHeadUnit by Vasinok">
     <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-    <span data-en="Car Radio Pi" data-uk="Car Radio Pi" data-ru="Car Radio Pi">Car Radio Pi</span>
+    <span data-en="OpenHeadUnit by Vasinok" data-uk="OpenHeadUnit by Vasinok" data-ru="OpenHeadUnit by Vasinok">OpenHeadUnit by Vasinok</span>
   </div>
   <div class="lang-switch">
     <button class="lang-btn active" data-lang="ru" onclick="setLanguage('ru')" title="Русский">РУ</button>
@@ -207,11 +207,11 @@
   <div class="hero-glow"></div>
   <div class="container" style="display:flex;flex-direction:column;gap:48px;align-items:center;text-align:center">
     <div class="hero-content">
-      <h1><span data-en="Touch Web Radio" data-uk="Сенсорне веб-радіо" data-ru="Сенсорное веб-радио">Сенсорное веб-радио</span> <span class="accent" data-en="for Single-Board Computers" data-uk="для одноплатных ПК" data-ru="для одноплатных ПК">для одноплатных ПК</span></h1>
-      <p data-en="5-inch 800×480 touchscreen for Single-Board Computers 4 &amp; 5, up to 100 radio stations, 10-band EQ with limiter, 7 audio visualizers, Bluetooth calls and contacts, YouTube, night mode."
-         data-uk="5-дюймовий 800×480 сенсорний екран для одноплатных ПК 4 &amp; 5, до 100 радіостанцій, 10-полосний еквалайзер з лімітером, 7 аудіовізуалізаторів, дзвінки та контакти Bluetooth, YouTube, нічний режим."
-         data-ru="5-дюймовый 800×480 сенсорный экран для одноплатных ПК 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.">
-        5-дюймовый 800×480 сенсорный экран для одноплатных ПК 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.
+      <h1><span data-en="Open Linux Automotive Head Unit" data-uk="Відкритий автомобільний головний пристрій (Head Unit) на Linux" data-ru="Открытое автомобильное головное устройство (Head Unit) на Linux">Открытое автомобильное головное устройство (Head Unit) на Linux</span></h1>
+      <p data-en="Hardware-independent multimedia system for single-board computers (5&quot; 800×480 touchscreen), up to 100 radio stations, digital tuner-ready, 10-band DSP equalizer with limiter, 7 visualizers, Bluetooth hands-free and contacts (HFP/PBAP), YouTube, night mode."
+         data-uk="Апаратне-незалежна мультимедійна система для одноплатних ПК (сенсорний екран 5&quot; 800×480), до 100 радіостанцій, підготовка під цифровий тюнер, 10-полосний DSP-еквалайзер з лімітером, 7 візуалізаторів, гучне зв’язок та контакти Bluetooth (HFP/PBAP), YouTube, нічний режим."
+         data-ru="Аппаратно-независимая мультимедийная система для одноплатных ПК (сенсорный экран 5&quot; 800×480), до 100 радиостанций, подготовка под цифровой тюнер, 10-полосный DSP-эквалайзер с лимитером, 7 визуализаторов, громкая связь и контакты Bluetooth (HFP/PBAP), YouTube, ночной режим.">
+        Аппаратно-независимая мультимедийная система для одноплатных ПК (сенсорный экран 5&quot; 800×480), до 100 радиостанций, подготовка под цифровой тюнер, 10-полосный DSP-эквалайзер с лимитером, 7 визуализаторов, громкая связь и контакты Bluetooth (HFP/PBAP), YouTube, ночной режим.
       </p>
       <div class="cta">
         <a href="#installation" class="btn btn-primary" data-en="Quick Install" data-uk="Швидка установка" data-ru="Быстрая установка">Быстрая установка</a>
@@ -280,6 +280,21 @@ wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.80</div>
   </div>
 </section>
 
+<section class="section" id="stack">
+  <div class="container">
+    <h2 class="section-title" data-en="Open Stack and Hardware Compatibility" data-uk="Відкритий стек і сумісність із залізом" data-ru="Открытый стек и совместимость с железом">Открытый стек и совместимость с железом</h2>
+    <div class="audio-grid">
+      <div class="audio-card">
+        <p data-en="The system is built on the standard native Linux stack (Python, Vanilla JS, PipeWire, BlueZ) with no vendor lock-in to the board manufacturer. Developed and brought to reference quality on Raspberry Pi 4/5, it is fully compatible with Orange Pi (Armbian/Debian) and other Linux SBCs."
+           data-uk="Система побудована на стандартному нативному стеку Linux (Python, Vanilla JS, PipeWire, BlueZ) без прив’язки до виробника плати. Розроблена і довідена до еталону на Raspberry Pi 4/5, при цьому повністю сумісна з Orange Pi (Armbian/Debian) та іншими Linux SBC."
+           data-ru="Система построена на стандартном нативном стеке Linux (Python, Vanilla JS, PipeWire, BlueZ) без привязки к производителю платы; разработана и доводится до эталона на Raspberry Pi 4/5, при этом полностью совместима с Orange Pi (Armbian/Debian) и другими Linux SBC.">
+          Система построена на стандартном нативном стеке Linux (Python, Vanilla JS, PipeWire, BlueZ) без привязки к производителю платы; разработана и доводится до эталона на Raspberry Pi 4/5, при этом полностью совместима с Orange Pi (Armbian/Debian) и другими Linux SBC.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="installation" style="background:#0f1521">
   <div class="install-card">
     <h2 data-en="Installation" data-uk="Інсталяція" data-ru="Установка">Установка</h2>
@@ -290,7 +305,7 @@ wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.80</div>
       </div>
       <div class="install-step">
         <div class="step-num">2</div>
-        <p><span class="cmd">sudo apt update &amp;&amp; sudo apt install -y python3 python3-pip bluealsa pulseaudio alsa-utils</span></p>
+        <p><span class="cmd">sudo apt update &amp;&amp; sudo apt install -y python3 python3-pip pipewire pipewire-pulse wireplumber bluez alsa-utils</span></p>
       </div>
       <div class="install-step">
         <div class="step-num">3</div>
@@ -298,7 +313,7 @@ wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.80</div>
       </div>
       <div class="install-step">
         <div class="step-num">4</div>
-        <p><span class="cmd">git clone https://github.com/Vasinok/car-radio-pi ~/car-radio</span></p>
+        <p><span class="cmd">git clone https://github.com/Vasinok/car-radio-pi ~/open-headunit</span></p>
       </div>
       <div class="install-step">
         <div class="step-num">5</div>
@@ -306,14 +321,14 @@ wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.80</div>
       </div>
       <div class="install-step">
         <div class="step-num">6</div>
-        <p><span class="cmd">python3 ~/car-radio/server.py</span></p>
+        <p><span class="cmd">python3 ~/open-headunit/server.py</span></p>
       </div>
     </div>
   </div>
 </section>
 
 <footer class="container">
-  <p>© 2026 Car Radio Pi. <a href="https://github.com/Vasinok/car-radio-pi" target="_blank">GitHub</a> · MIT License</p>
+  <p>© 2026 OpenHeadUnit by Vasinok. <a href="https://github.com/Vasinok/car-radio-pi" target="_blank">GitHub</a> · MIT License</p>
 </footer>
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -326,12 +341,12 @@ wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.80</div>
 <script>
 const translations = {
   ru: {
-    'Car Radio Pi': 'Car Radio Pi',
-    'Touch Web Radio': 'Сенсорное веб-радио',
+    'Car Radio Pi': 'OpenHeadUnit by Vasinok',
+    'Touch Web Radio': 'Открытое автомобильное головное устройство (Head Unit) на Linux',
     'для одноплатных ПК': 'для одноплатных ПК',
     'Быстрая установка': 'Быстрая установка',
     'GitHub': 'GitHub',
-    '5-дюймовый 800×480 сенсорный экран для одноплатных ПК 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.': '5-дюймовый 800×480 сенсорный экран для одноплатных ПК 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.',
+    '5-дюймовый 800×480 сенсорный экран для одноплатных ПК 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.': 'Аппаратно-независимая мультимедийная система для одноплатных ПК (сенсорный экран 5&quot; 800×480), до 100 радиостанций, подготовка под цифровой тюнер, 10-полосный DSP-эквалайзер с лимитером, 7 визуализаторов, громкая связь и контакты Bluetooth (HFP/PBAP), YouTube, ночной режим.',
     'Скриншоты': 'Скриншоты',
     'Главный экран радио': 'Главный экран радио',
     'Эквалайзер': 'Эквалайзер',
@@ -352,12 +367,12 @@ const translations = {
     'Запустите сервер:': 'Запустите сервер:',
   },
   uk: {
-    'Car Radio Pi': 'Car Radio Pi',
-    'Touch Web Radio': 'Сенсорне веб-радіо',
+    'Car Radio Pi': 'OpenHeadUnit by Vasinok',
+    'Touch Web Radio': 'Відкритий автомобільний головний пристрій (Head Unit) на Linux',
     'для одноплатных ПК': 'для одноплатных ПК',
     'Быстрая установка': 'Швидка установка',
     'GitHub': 'GitHub',
-    '5-дюймовый 800×480 сенсорный экран для одноплатных ПК 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.': '5-дюймовий 800×480 сенсорний екран для одноплатных ПК 4 &amp; 5, до 100 радіостанцій, 10-полосний еквалайзер з лімітером, 7 аудіовізуалізаторів, дзвінки та контакти Bluetooth, YouTube, нічний режим.',
+    '5-дюймовый 800×480 сенсорный экран для одноплатных ПК 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.': 'Апаратне-незалежна мультимедійна система для одноплатних ПК (сенсорний екран 5&quot; 800×480), до 100 радіостанцій, підготовка під цифровий тюнер, 10-полосний DSP-еквалайзер з лімітером, 7 візуалізаторів, гучне зв’язок та контакти Bluetooth (HFP/PBAP), YouTube, нічний режим.',
     'Скриншоты': 'Скриншоти',
     'Главный экран радио': 'Головний екран радіо',
     'Эквалайзер': 'Еквалайзер',
@@ -378,12 +393,12 @@ const translations = {
     'Запустите сервер:': 'Запустіть сервер:',
   },
   en: {
-    'Car Radio Pi': 'Car Radio Pi',
-    'Touch Web Radio': 'Touch Web Radio',
+    'Car Radio Pi': 'OpenHeadUnit by Vasinok',
+    'Touch Web Radio': 'Open Linux Automotive Head Unit',
     'для одноплатных ПК': 'for Single-Board Computers',
     'Быстрая установка': 'Quick Install',
     'GitHub': 'GitHub',
-    '5-дюймовый 800×480 сенсорный экран для одноплатных ПК 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.': '5-inch 800×480 touchscreen for Single-Board Computers 4 &amp; 5, up to 100 radio stations, 10-band EQ with limiter, 7 audio visualizers, Bluetooth calls and contacts, YouTube, night mode.',
+    '5-дюймовый 800×480 сенсорный экран для одноплатных ПК 4 &amp; 5, до 100 радиостанций, 10-полосный эквалайзер с лимитером, 7 аудиовизуализаторов, звонки и контакты Bluetooth, YouTube, ночной режим.': 'Hardware-independent multimedia system for single-board computers (5&quot; 800×480 touchscreen), up to 100 radio stations, digital tuner-ready, 10-band DSP equalizer with limiter, 7 visualizers, Bluetooth hands-free and contacts (HFP/PBAP), YouTube, night mode.',
     'Скриншоты': 'Screenshots',
     'Главный экран радио': 'Main Radio Screen',
     'Эквалайзер': 'Equalizer',

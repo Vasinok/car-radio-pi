@@ -1,6 +1,6 @@
-# Car Radio Pi — Автомагнитола на Raspberry Pi (800×480)
+# OpenHeadUnit by Vasinok — Автомагнитола на Raspberry Pi (800×480)
 
-🌐 **[Посмотреть сайт проекта](https://vasinok.github.io/car-radio-pi/)** (доступны Русский 🇷🇺, Українська 🇺🇦 и English 🇬🇧 языки)
+🌐 **[Посмотреть сайт проекта](https://vasinok.github.io/open-headunit/)** (доступны Русский 🇷🇺, Українська 🇺🇦 и English 🇬🇧 языки)
 
 Полноценная мультимедийная система для автомобиля на базе **Raspberry Pi 4 / 5** и сенсорного экрана **800×480**, работающая в режиме киоска поверх **PipeWire** и **mpv**.
 
@@ -57,15 +57,15 @@
    ```bash
    sudo apt update
    sudo apt install -y python3 python3-numpy python3-dbus python3-gi python3-tk \
-     mpv pipewire wireplumber bluez obexftp xdotool chromium
+     mpv pipewire pipewire-pulse wireplumber bluez obexftp xdotool chromium
    ```
 2. **Клонируйте репозиторий в домашнюю папку:**
    ```bash
-   git clone https://github.com<ВАШ_ЛОГИН>/car-radio-pi.git ~/car-radio
+   git clone https://github.com/Vasinok/open-headunit.git ~/open-headunit
    ```
-3. **Настройте параметры под себя** в начале файла `~/car-radio/server.py` (блок `# НАСТРОЙКИ`: стартовая громкость, координаты города для погоды/заката, лимит станций) и при необходимости скорректируйте затемнение ночи `#night` в `index.html`.
+3. **Настройте параметры под себя** в начале файла `~/open-headunit/server.py` (блок `# НАСТРОЙКИ`: стартовая громкость, координаты города для погоды/заката, лимит станций) и при необходимости скорректируйте затемнение ночи `#night` в `index.html`.
 4. **Запустите сервер и интерфейс:**
    ```bash
-   python3 ~/car-radio/server.py
+   python3 ~/open-headunit/server.py
    ```
    Интерфейс откроется по адресу `http://127.0.0.1:8080`. Для автозапуска в машине добавьте `server.py` и `yt_exit.py` в пользовательские юниты `systemd --user`, а запуск `chromium --kiosk` — в автозагрузку оконного менеджера.
